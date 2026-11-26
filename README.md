@@ -6,7 +6,7 @@
   <a href="https://www.linkedin.com/in/fatima-aulakh-8639aa92">Iram Fatima Aulakh</a> ·
   <a href="https://github.com/inesriahi">Ines Riahi</a> ·
   <a href="https://scholar.google.com/citations?user=XnrVKRoAAAAJ&hl=en">Zixin Guo</a> ·
-  <a href="[#](https://scholar.google.com/citations?user=qQP6WXIAAAAJ&hl=en)">Jorma Laaksonen</a>
+  <a href="https://scholar.google.com/citations?user=qQP6WXIAAAAJ&hl=en">Jorma Laaksonen</a>
 </p>
 
 <p align="center">
