@@ -3,7 +3,7 @@
 <p align="center">
   <!-- Replace each # with the author's webpage or Google Scholar URL. -->
   <a href="https://scholar.google.com/citations?user=IHrBjIEAAAAJ&hl=en">Abduljalil Radman</a> ·
-  <a href="https://www.linkedin.com/in/fatima-aulakh-8639aa92">Iram Fatima Aulakh</a> ·
+  <a href="">Iram Fatima Aulakh</a> ·
   <a href="https://github.com/inesriahi">Ines Riahi</a> ·
   <a href="https://scholar.google.com/citations?user=XnrVKRoAAAAJ&hl=en">Zixin Guo</a> ·
   <a href="https://scholar.google.com/citations?user=qQP6WXIAAAAJ&hl=en">Jorma Laaksonen</a>
