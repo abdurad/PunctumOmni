@@ -4,7 +4,7 @@
     "label": "Project Page",
     "status": "coming_soon",
     "url": null,
-    "badge": "assets/badges/project-page-coming-soon.svg",
+    "badge": "assets/badges/project-page.svg",
     "badge_source": "https://img.shields.io/badge/Project%20Page-Coming%20soon-8A8A8A?style=flat-square&logo=githubpages&logoColor=white"
   },
   {
@@ -12,7 +12,7 @@
     "label": "arXiv",
     "status": "coming_soon",
     "url": null,
-    "badge": "assets/badges/arxiv-coming-soon.svg",
+    "badge": "assets/badges/arxiv.svg",
     "badge_source": "https://img.shields.io/badge/arXiv-Coming%20soon-8A8A8A?style=flat-square&logo=arxiv&logoColor=white"
   },
   {
@@ -20,7 +20,7 @@
     "label": "Paper",
     "status": "coming_soon",
     "url": null,
-    "badge": "assets/badges/paper-coming-soon.svg",
+    "badge": "assets/badges/paper.svg",
     "badge_source": "https://img.shields.io/badge/Paper-Coming%20soon-8A8A8A?style=flat-square&logo=googledocs&logoColor=white"
   },
   {
@@ -28,7 +28,7 @@
     "label": "Dataset",
     "status": "coming_soon",
     "url": null,
-    "badge": "assets/badges/dataset-coming-soon.svg",
+    "badge": "assets/badges/dataset.svg",
     "badge_source": "https://img.shields.io/badge/Dataset-Coming%20soon-8A8A8A?style=flat-square&logo=huggingface&logoColor=white"
   },
   {
@@ -36,7 +36,7 @@
     "label": "Models",
     "status": "coming_soon",
     "url": null,
-    "badge": "assets/badges/models-coming-soon.svg",
+    "badge": "assets/badges/models.svg",
     "badge_source": "https://img.shields.io/badge/Models-Coming%20soon-8A8A8A?style=flat-square&logo=huggingface&logoColor=white"
   },
   {
@@ -44,7 +44,7 @@
     "label": "Leaderboard",
     "status": "coming_soon",
     "url": null,
-    "badge": "assets/badges/leaderboard-coming-soon.svg",
+    "badge": "assets/badges/leaderboard.svg",
     "badge_source": "https://img.shields.io/badge/Leaderboard-Coming%20soon-8A8A8A?style=flat-square&logo=chartdotjs&logoColor=white"
   }
 ]

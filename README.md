@@ -1,10 +1,10 @@
 # PunctumOmni
 
 <p align="center">
-  <img src="assets/badges/project-page-coming-soon.svg" alt="Project Page: Coming soon">
-  <img src="assets/badges/arxiv-coming-soon.svg" alt="arXiv: Coming soon">
-  <img src="assets/badges/paper-coming-soon.svg" alt="Paper: Coming soon">
-  <img src="assets/badges/dataset-coming-soon.svg" alt="Dataset: Coming soon">
-  <img src="assets/badges/models-coming-soon.svg" alt="Models: Coming soon">
-  <img src="assets/badges/leaderboard-coming-soon.svg" alt="Leaderboard: Coming soon">
+  <img src="assets/badges/project-page.svg" alt="Project Page">
+  <img src="assets/badges/arxiv.svg" alt="arXiv">
+  <img src="assets/badges/paper.svg" alt="Paper">
+  <img src="assets/badges/dataset.svg" alt="Dataset">
+  <img src="assets/badges/models.svg" alt="Models">
+  <img src="assets/badges/leaderboard.svg" alt="Leaderboard">
 </p>
