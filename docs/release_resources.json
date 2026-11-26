@@ -1,0 +1,50 @@
+[
+  {
+    "id": "project-page",
+    "label": "Project Page",
+    "status": "coming_soon",
+    "url": null,
+    "badge": "assets/badges/project-page-coming-soon.svg",
+    "badge_source": "https://img.shields.io/badge/Project%20Page-Coming%20soon-8A8A8A?style=flat-square&logo=githubpages&logoColor=white"
+  },
+  {
+    "id": "arxiv",
+    "label": "arXiv",
+    "status": "coming_soon",
+    "url": null,
+    "badge": "assets/badges/arxiv-coming-soon.svg",
+    "badge_source": "https://img.shields.io/badge/arXiv-Coming%20soon-8A8A8A?style=flat-square&logo=arxiv&logoColor=white"
+  },
+  {
+    "id": "paper",
+    "label": "Paper",
+    "status": "coming_soon",
+    "url": null,
+    "badge": "assets/badges/paper-coming-soon.svg",
+    "badge_source": "https://img.shields.io/badge/Paper-Coming%20soon-8A8A8A?style=flat-square&logo=googledocs&logoColor=white"
+  },
+  {
+    "id": "dataset",
+    "label": "Dataset",
+    "status": "coming_soon",
+    "url": null,
+    "badge": "assets/badges/dataset-coming-soon.svg",
+    "badge_source": "https://img.shields.io/badge/Dataset-Coming%20soon-8A8A8A?style=flat-square&logo=huggingface&logoColor=white"
+  },
+  {
+    "id": "models",
+    "label": "Models",
+    "status": "coming_soon",
+    "url": null,
+    "badge": "assets/badges/models-coming-soon.svg",
+    "badge_source": "https://img.shields.io/badge/Models-Coming%20soon-8A8A8A?style=flat-square&logo=huggingface&logoColor=white"
+  },
+  {
+    "id": "leaderboard",
+    "label": "Leaderboard",
+    "status": "coming_soon",
+    "url": null,
+    "badge": "assets/badges/leaderboard-coming-soon.svg",
+    "badge_source": "https://img.shields.io/badge/Leaderboard-Coming%20soon-8A8A8A?style=flat-square&logo=chartdotjs&logoColor=white"
+  }
+]
