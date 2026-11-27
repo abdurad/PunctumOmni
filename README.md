@@ -19,3 +19,7 @@
 </p>
 
 This is the official repository for the paper **"PunctumOmni: An Evidence-Centric Audiovisual Question Answering Dataset for Temporally Grounded Omni-MLLMs"**.
+
+## License
+
+The code is licensed under [Apache License 2.0](LICENSE).
