@@ -22,4 +22,4 @@ This is the official repository for the paper **"PunctumOmni: An Evidence-Centri
 
 ## License
 
-The code is licensed under [Apache License 2.0](LICENSE).
+The code is licensed under the [PunctumOmni Research License](LICENSE) for noncommercial academic research and education. Commercial or production use requires separate written permission.
