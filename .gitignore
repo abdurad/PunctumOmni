@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local verification only; not included in the GitHub release.
+/evaluation/tests/
+/scripts/evaluation/local_slurm.sbatch

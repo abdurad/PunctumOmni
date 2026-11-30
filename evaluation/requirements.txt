@@ -1,0 +1,12 @@
+torch==2.7.1
+torchvision==0.22.1
+torchaudio==2.7.1
+accelerate==1.7.0
+safetensors==0.5.3
+numpy==1.26.4
+scipy==1.14.1
+soundfile==0.13.1
+av==18.0.0
+decord==0.6.0; sys_platform != "darwin"
+sentencepiece==0.2.0
+einops==0.8.1
