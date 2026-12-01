@@ -31,7 +31,7 @@ This is the official repository for the paper **"PunctumOmni: An Evidence-Centri
 | Training annotations | Coming soon on Hugging Face |
 | SFT and RL training code | Coming soon |
 | Data-construction pipeline | Coming soon |
-| External QA benchmarks and additional baseline models | Planned |
+| External QA benchmarks and additional baseline models | Ten external QA benchmark adapters and guides prepared locally; CPU consistency checks complete, GPU validation pending |
 | Benchmark videos | Coming soon; source videos available through [ChronusAV](https://huggingface.co/datasets/mxxxxxxxxxxxxxxxxx/ChronusAV) |
 | Project page, arXiv paper, and leaderboard | Coming soon |
 | Dataset logo | Planned |

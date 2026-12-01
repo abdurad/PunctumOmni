@@ -1,6 +1,6 @@
 # Evaluation
 
-Evaluate PunctumOmni and their corresponding base models on **PunctumOmni-Bench**, **NExT-GQA**, **CG-Bench Mini**, **EVA-Omni**, and **RVG-Bench**.
+Evaluate PunctumOmni and their corresponding base models on the benchmarks listed below.
 
 Run all commands from the repository root:
 
@@ -33,6 +33,16 @@ Install the PyTorch build appropriate for your GPU. Video processing also requir
 | CG-Bench Mini | `--benchmark cgbench` | `data/cgbench/cgbench_mini.json` | [Setup and command](../docs/benchmarks/cgbench.md) |
 | EVA-Omni | `--benchmark evaomni` | `data/evaomni/test_file.json` | [Setup and command](../docs/benchmarks/evaomni.md) |
 | RVG-Bench | `--benchmark rvgbench` | `data/rvgbench/annotations.jsonl` | [Setup and command](../docs/benchmarks/rvgbench.md) |
+| Daily-Omni | `--benchmark dailyomni` | `data/dailyomni/qa.json` | [Setup and command](../docs/benchmarks/dailyomni.md) |
+| WorldSense | `--benchmark worldsense` | `data/worldsense/worldsense_flat.json` | [Setup and command](../docs/benchmarks/worldsense.md) |
+| OmniVideoBench | `--benchmark omnivideobench` | `data/omnivideobench/data.parquet` | [Setup and command](../docs/benchmarks/omnivideobench.md) |
+| FutureOmni | `--benchmark futureomni` | `data/futureomni/futureomni_test.json` | [Setup and command](../docs/benchmarks/futureomni.md) |
+| JointAVBench | `--benchmark jointavbench` | `data/jointavbench/jointavbench_fixed.json` | [Setup and command](../docs/benchmarks/jointavbench.md) |
+| OmniVideo-Test | `--benchmark omnivideo_test` | `data/omnivideo_test/test_505.jsonl` | [Setup and command](../docs/benchmarks/omnivideo_test.md) |
+| LVOmniBench | `--benchmark lvomnibench` | `data/lvomnibench/data.json` | [Setup and command](../docs/benchmarks/lvomnibench.md) |
+| AVUT (AV-Human) | `--benchmark avut` | `data/avut/data.json` | [Setup and command](../docs/benchmarks/avut.md) |
+| VALOR32K-AVQA v2 | `--benchmark valor32k` | `data/valor32k/test.jsonl` | [Setup and command](../docs/benchmarks/valor32k.md) |
+| MMOU (Test-Mini) | `--benchmark mmou` | `data/mmou/MMOU_TEST_MINI.json` | [Setup and command](../docs/benchmarks/mmou.md) |
 
 Each benchmark uses its own prompt and scoring. Users download videos from the respective source repositories; no media is included here.
 

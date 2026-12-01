@@ -13,17 +13,19 @@ Updated: 2026-12-01. The main [README](../README.md#release-status) shows the cu
 - [x] Prepare complete exports of the five PunctumOmni models and their loading checks.
 - [x] Confirm uploads for Punctum2.5-Omni-SFT, Punctum2.5-Omni-RL, and Punctum2.5-Omni-SFT-RL.
 
+- [x] Prepare the ten external QA benchmark adapters, experiment annotation files, and video setup guides; all ten reproduce saved SFT accuracy scores on CPU. GPU validation pending.
+
 ## Remaining
 
 - [ ] GPU validation of external benchmark evaluation code.
 - [ ] Commit and push the recent benchmark extensions and updated data layout.
-- [ ] Prepare external QA evaluation and additional baseline-model adapters.
+- [ ] Validate external QA evaluation on GPUs and prepare additional baseline-model adapters.
 - [ ] Prepare SFT/RL training scripts, configurations, and instructions.
 - [ ] Prepare data-construction code and prompts.
 - [ ] Release training annotations on Hugging Face.
 - [ ] Release benchmark videos; retain links to the official source in the meantime.
 - [ ] Confirm remaining model uploads and finalize the model cards.
-- [ ] Finalize annotation redistribution terms. Retain the supplied NExT-GQA and RVG-Bench notices; EVA-Omni's source dataset card does not specify an annotation license.
+- [ ] Finalize annotation redistribution terms. Retain the supplied NExT-GQA and RVG-Bench notices; EVA-Omni, LVOmniBench, and AVUT source cards do not specify annotation licenses; VALOR retains its source research-use terms.
 - [ ] Publish the project page, arXiv/paper links, and leaderboard.
 - [ ] Prepare the dataset logo and finalize the main README.
 - [ ] Confirm intended public access to the code, dataset, and selected models.
