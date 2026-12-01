@@ -38,6 +38,10 @@ This is the official repository for the paper **"PunctumOmni: An Evidence-Centri
 
 See the [release checklist](docs/release_status.md) for remaining steps. Prepared locally does not indicate that a component has been published.
 
+## Acknowledgements
+
+We thank the authors of [OmniVideo-100K](https://github.com/MiG-NJU/OmniVideo-100K) for providing their training and evaluation code, and the authors of [ChronusAV](https://huggingface.co/datasets/mxxxxxxxxxxxxxxxxx/ChronusAV) for making their audiovisual data available. We also thank the developers of [LLaMA-Factory](https://github.com/hiyouga/LLaMA-Factory), [Qwen2.5-Omni](https://huggingface.co/Qwen/Qwen2.5-Omni-7B), [Qwen3-Omni](https://huggingface.co/Qwen/Qwen3-Omni-30B-A3B-Instruct), and [MiniCPM-o-4.5](https://huggingface.co/openbmb/MiniCPM-o-4_5) for their models and tools, and the authors of the [external benchmarks](evaluation/README.md#benchmarks) for their evaluation resources.
+
 ## License
 
-The code is licensed under the [PunctumOmni Research License](LICENSE) for noncommercial academic research and education. Commercial or production use requires separate written permission.
+The code is licensed under the [PunctumOmni Research License](LICENSE) for noncommercial academic research and education. Commercial or production use requires separate written permission. Upstream components and datasets retain their respective licenses; see the [benchmark guides](docs/benchmarks/) and [license notices](docs/licenses/).
