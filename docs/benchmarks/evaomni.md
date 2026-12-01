@@ -46,4 +46,4 @@ python -m evaluation.score \
 
 ## Attribution and license
 
-Annotations are from [VisionXLab/EvaOmni-Dataset](https://huggingface.co/datasets/VisionXLab/EvaOmni-Dataset), revision `5a1cc2051e7a7e9264f03bc9e31a2fd23dc38654`. The [EVA-Omni repository](https://github.com/VisionXLab/EvaOmni) code is MIT-licensed, but the upstream dataset card does not specify an annotation license. This copy does not assign a new license or imply that the code license covers annotations.
+Annotations are from [VisionXLab/EvaOmni-Dataset](https://huggingface.co/datasets/VisionXLab/EvaOmni-Dataset), revision `5a1cc2051e7a7e9264f03bc9e31a2fd23dc38654`. The [EVA-Omni repository](https://github.com/VisionXLab/EvaOmni) code is [MIT-licensed](../licenses/evaomni/UPSTREAM_CODE_LICENSE), but the upstream dataset card does not specify an annotation license. This copy does not assign a new license or imply that the code license covers annotations.

@@ -46,4 +46,4 @@ python -m evaluation.score \
 
 ## Attribution and license
 
-Annotations are from [OmniVideoBench](https://huggingface.co/datasets/NJU-LINK/OmniVideoBench). The source dataset card declares **CC BY-NC-ND 4.0** and includes access conditions. The supplied parquet file is copied byte-for-byte from our experiment source. Source videos retain their original terms.
+Annotations are from [OmniVideoBench](https://huggingface.co/datasets/NJU-LINK/OmniVideoBench). The source dataset card declares **CC BY-NC-ND 4.0**, while its [GitHub README](https://github.com/NJU-LINK/OmniVideoBench#-license) declares **CC BY-NC-SA 4.0**. Both specify research/access conditions; these conflicting annotation terms require clarification before public redistribution. The supplied parquet file is copied byte-for-byte from our experiment source. Source videos retain their original terms.

@@ -47,4 +47,4 @@ python -m evaluation.score \
 
 ## Attribution and license
 
-Annotations are from [Daily-Omni](https://huggingface.co/datasets/liarliar/Daily-Omni) ([official repository](https://github.com/Lliar-liar/Daily-Omni)), whose dataset card declares **CC BY-NC-SA 4.0**. The annotation file is copied from the source used in our experiments without edits. Source videos retain their original terms.
+Annotations are from [Daily-Omni](https://huggingface.co/datasets/liarliar/Daily-Omni) ([official repository](https://github.com/Lliar-liar/Daily-Omni)), whose dataset card declares **CC BY-NC-SA 4.0**. The annotation file is copied from the source used in our experiments without edits. Its repository supplies a separate [GPL v3 code license](../licenses/dailyomni/UPSTREAM_CODE_LICENSE). Source videos retain their original terms.

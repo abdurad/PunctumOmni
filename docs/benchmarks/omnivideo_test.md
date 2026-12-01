@@ -46,4 +46,4 @@ python -m evaluation.score \
 
 ## Attribution and license
 
-Annotations are from [OmniVideo-Test](https://huggingface.co/datasets/MiG-NJU/OmniVideo-100K). The source dataset card declares **Apache 2.0**. The supplied file is the 505-question test annotation version used in our experiments. Source videos retain their original terms.
+Annotations are from [OmniVideo-Test](https://huggingface.co/datasets/MiG-NJU/OmniVideo-100K). The source dataset card declares **Apache 2.0**; the [source repository license](../licenses/omnivideo100k/LICENSE) is retained. The supplied file is the 505-question test annotation version used in our experiments. Source videos retain their original terms.

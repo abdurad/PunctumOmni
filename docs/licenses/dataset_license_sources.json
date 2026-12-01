@@ -1,0 +1,114 @@
+{
+  "checked": "2026-12-01",
+  "datasets": {
+    "cgbench": {
+      "source": "https://huggingface.co/datasets/CG-Bench/CG-Bench",
+      "revision": "aa63c0b7f74b5b43b5e0c1f012ea96bc9f460c57",
+      "license": "mit",
+      "license_name": null,
+      "license_link": null,
+      "files": []
+    },
+    "evaomni": {
+      "source": "https://huggingface.co/datasets/VisionXLab/EvaOmni-Dataset",
+      "revision": "5a1cc2051e7a7e9264f03bc9e31a2fd23dc38654",
+      "license": null,
+      "license_name": null,
+      "license_link": null,
+      "files": []
+    },
+    "rvgbench": {
+      "source": "https://huggingface.co/datasets/fyrisk159/RVG-Bench",
+      "revision": "d2f9126109a8945283a0f722ef5a540f81636287",
+      "license": "cc-by-nc-sa-4.0",
+      "license_name": null,
+      "license_link": null,
+      "files": [
+        "LICENSE",
+        "LICENSES.md",
+        "prompts/LICENSE",
+        "prompts/NOTICE"
+      ]
+    },
+    "dailyomni": {
+      "source": "https://huggingface.co/datasets/liarliar/Daily-Omni",
+      "revision": "bf5a6ee4c829510b7a14869e3104efeafc330b07",
+      "license": "cc-by-nc-sa-4.0",
+      "license_name": null,
+      "license_link": null,
+      "files": []
+    },
+    "worldsense": {
+      "source": "https://huggingface.co/datasets/honglyhly/WorldSense",
+      "revision": "850b3266ff95b3949aa2cf30927c79a780964ec2",
+      "license": "cc-by-4.0",
+      "license_name": null,
+      "license_link": null,
+      "files": []
+    },
+    "omnivideobench": {
+      "source": "https://huggingface.co/datasets/NJU-LINK/OmniVideoBench",
+      "revision": "1b1aa0899fca5aa92e4fe5dcd3b60be58efff6ca",
+      "license": "cc-by-nc-nd-4.0",
+      "license_name": null,
+      "license_link": null,
+      "files": []
+    },
+    "futureomni": {
+      "source": "https://huggingface.co/datasets/OpenMOSS-Team/FutureOmni",
+      "revision": "9229dbddf9c2e846eefb4a180a4e220a3f98983c",
+      "license": "apache-2.0",
+      "license_name": null,
+      "license_link": null,
+      "files": []
+    },
+    "jointavbench": {
+      "source": "https://huggingface.co/datasets/roverx12345/jointavbench",
+      "revision": "6c78a205b6a19f74fc7c0785eb027dae9ea11f79",
+      "license": "cc-by-sa-4.0",
+      "license_name": null,
+      "license_link": null,
+      "files": []
+    },
+    "omnivideo_test": {
+      "source": "https://huggingface.co/datasets/MiG-NJU/OmniVideo-100K",
+      "revision": "fc57fe1fdaf688a12bfea9cbc7683a89d68bc686",
+      "license": "apache-2.0",
+      "license_name": null,
+      "license_link": null,
+      "files": []
+    },
+    "lvomnibench": {
+      "source": "https://huggingface.co/datasets/KD-TAO/LVOmniBench",
+      "revision": "587494e7abcf1c1e3db6be3055db052363bf3636",
+      "license": null,
+      "license_name": null,
+      "license_link": null,
+      "files": []
+    },
+    "avut": {
+      "source": "https://huggingface.co/datasets/tsinghua-ee/AVUTBenchmark",
+      "revision": "558ca95ac16c972a4de2028fbecef2a8b82fdb00",
+      "license": null,
+      "license_name": null,
+      "license_link": null,
+      "files": []
+    },
+    "valor32k": {
+      "source": "https://huggingface.co/datasets/inesriahi/valor32k-avqa-v2",
+      "revision": "1b916bd15c19302f319ee6dd1206c7555bb19d76",
+      "license": "other",
+      "license_name": null,
+      "license_link": null,
+      "files": []
+    },
+    "mmou": {
+      "source": "https://huggingface.co/datasets/nvidia/MMOU",
+      "revision": "60fddffb699443e618148f6e3ef84bb63f039cf5",
+      "license": "apache-2.0",
+      "license_name": null,
+      "license_link": null,
+      "files": []
+    }
+  }
+}
