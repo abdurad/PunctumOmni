@@ -28,7 +28,7 @@ Install the PyTorch build appropriate for your GPU. Video processing also requir
 
 | Benchmark | Selection | Included annotations | Instructions |
 |---|---|---|---|
-| PunctumOmni-Bench | `--benchmark punctumomni` (default) | `data/PunctumOmni-Bench/test.json` | Below |
+| PunctumOmni-Bench | `--benchmark punctumomni` (default) | `data/PunctumOmni-Bench/test.json` | [Benchmark notes](../data/PunctumOmni-Bench/README.md) |
 | NExT-GQA | `--benchmark nextgqa` | `data/nextgqa/test.parquet` | [Setup and command](../docs/benchmarks/nextgqa.md) |
 | CG-Bench Mini | `--benchmark cgbench` | `data/cgbench/cgbench_mini.json` | [Setup and command](../docs/benchmarks/cgbench.md) |
 | EVA-Omni | `--benchmark evaomni` | `data/evaomni/test_file.json` | [Setup and command](../docs/benchmarks/evaomni.md) |
@@ -51,31 +51,45 @@ Pass this directory as `--video-dir`.
 
 ## Run evaluation
 
-Pass either a **Hugging Face model ID** or a **local checkpoint path** to `--model`. Hugging Face weights are downloaded automatically and cached; no separate download step is needed.
+Pass a **PunctumOmni model name**, a **Hugging Face base-model ID**, or a **local checkpoint path** to `--model`. Model files download automatically when needed and are cached for later runs.
 
-For example, evaluate Punctum2.5-Omni-SFT directly from [Hugging Face](https://huggingface.co/abdurad/PunctumOmni):
+For example:
 
 ```bash
 python -m evaluation.run \
-  --model abdurad/PunctumOmni \
-  --subfolder Punctum2.5-Omni-SFT \
+  --model Punctum2.5-Omni-SFT \
   --family qwen25 \
   --benchmark punctumomni \
-  --prompt-style detailed \
   --video-dir /path/to/videos \
   --output-dir results/punctum25_sft \
   --gpus 1
 ```
 
-To use another checkpoint, replace the model arguments above:
+| Model | `--model` | `--family` |
+|---|---|---|
+| Punctum2.5-Omni-SFT | `Punctum2.5-Omni-SFT` | `qwen25` |
+| Punctum2.5-Omni-RL | `Punctum2.5-Omni-RL` | `qwen25` |
+| Punctum2.5-Omni-SFT+RL | `Punctum2.5-Omni-SFT-RL` | `qwen25` |
+| Punctum3-Omni-SFT | `Punctum3-Omni-SFT` | `qwen3` |
+| Punctum-MiniCPM-SFT | `Punctum-MiniCPM-SFT` | `minicpm` |
+| Qwen2.5-Omni base | `Qwen/Qwen2.5-Omni-7B` | `qwen25` |
+| Qwen3-Omni base | `Qwen/Qwen3-Omni-30B-A3B-Instruct` | `qwen3` |
+| MiniCPM-o-4.5 base | `openbmb/MiniCPM-o-4_5` | `minicpm` |
 
-| Checkpoint | Arguments |
-|---|---|
-| PunctumOmni on HF | `--model abdurad/PunctumOmni --subfolder Punctum2.5-Omni-SFT` |
-| Base model on HF | `--model Qwen/Qwen2.5-Omni-7B` |
-| Local checkpoint | `--model /path/to/checkpoint` |
+### Local weights
 
-Omit `--subfolder` for base models and complete local checkpoint directories. Local checkpoints must include the model configuration, tokenizer, and processor files.
+If you already downloaded or trained a model, place its complete Hugging Face checkpoint under the repository's `checkpoints/` directory:
+
+```text
+PunctumOmni/
+└── checkpoints/
+    └── Punctum2.5-Omni-SFT/
+        ├── config.json
+        ├── model*.safetensors
+        └── tokenizer and processor files
+```
+
+Using `--model Punctum2.5-Omni-SFT` automatically uses this local copy when present. To use a checkpoint elsewhere, set `--model /path/to/checkpoint`. The checkpoint directory must contain the model configuration, weights, tokenizer, and processor files.
 
 Alternatively, edit the paths and settings in `scripts/evaluation/run.sh`, then run:
 
@@ -83,21 +97,12 @@ Alternatively, edit the paths and settings in `scripts/evaluation/run.sh`, then 
 bash scripts/evaluation/run.sh
 ```
 
-Choose the matching family:
-
-| Model family | `--family` |
-|---|---|
-| Qwen2.5-Omni / Punctum2.5-Omni | `qwen25` |
-| Qwen3-Omni / Punctum3-Omni | `qwen3` |
-| MiniCPM-o-4.5 / Punctum-MiniCPM | `minicpm` |
-
 ## Options and results
 
 - Use `--gpus 8` to split questions across eight GPUs, with one model copy per GPU.
 - For larger Qwen models, `--gpus 8 --gpus-per-model 2` runs four model copies, each spanning two GPUs.
 - Add `--resume` to continue an interrupted run with the same settings and output directory.
 - Add `--limit 8` and use a separate output directory for a quick test.
-- For PunctumOmni-Bench only, `--prompt-style simple` enables the original short prompt. Our Qwen2.5-Omni comparison showed stronger base-model grounding with detailed instructions, so reported evaluations use the detailed prompt for both base and fine-tuned models. External benchmarks support only their detailed prompts; RVG-Bench uses an evidence-only prompt.
 
 Scoring runs automatically after inference. The output directory contains `metrics.json` with the selected benchmark’s metrics (accuracy, mIoU, Joint scores, and breakdowns for PunctumOmni-Bench), plus `parsed_predictions.jsonl`, raw predictions under `shards/`, and worker logs.
 

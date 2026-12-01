@@ -15,8 +15,7 @@ from .score import DEFAULT_ANNOTATIONS, load_predictions, score_predictions
 
 def arguments():
     parser = argparse.ArgumentParser(description='Evaluate models on PunctumOmni-Bench or external benchmarks.')
-    parser.add_argument('--model', required=True, help='Local model directory or Hugging Face model ID')
-    parser.add_argument('--subfolder', help='Model folder within a Hugging Face repository')
+    parser.add_argument('--model', required=True, help='PunctumOmni model name, Hugging Face model ID, or local checkpoint path')
     parser.add_argument('--family', choices=('qwen25', 'qwen3', 'minicpm'), required=True)
     parser.add_argument('--benchmark', choices=NAMES, default='punctumomni')
     parser.add_argument('--annotations', help='Override the bundled benchmark annotations')
@@ -149,7 +148,7 @@ def main():
     output = Path(args.output_dir)
     output.mkdir(parents=True, exist_ok=True)
     settings = {key: getattr(args, key) for key in (
-        'model', 'subfolder', 'family', 'benchmark', 'prompt_style', 'max_frames', 'max_new_tokens', 'limit',
+        'model', 'family', 'benchmark', 'prompt_style', 'max_frames', 'max_new_tokens', 'limit',
     )}
     settings['annotations_sha256'] = hashlib.sha256(Path(args.annotations).read_bytes()).hexdigest()
     settings['video_dir'] = str(Path(args.video_dir).resolve())
@@ -168,7 +167,7 @@ def main():
         saved = load_predictions([output / 'shards'], {s['question_id'] for s in samples})
         completed = [qid for qid, row in saved.items() if row['success']]
     (output / 'completed.json').write_text(json.dumps(completed) + '\n')
-    resolved = resolve_model(args.model, args.subfolder)
+    resolved = resolve_model(args.model)
     print('Evaluating {} questions on {} with the {} prompt.'.format(len(samples), args.benchmark, args.prompt_style), flush=True)
     launch_workers(args, resolved)
     predictions = load_predictions([output / 'shards'], {s['question_id'] for s in samples})
