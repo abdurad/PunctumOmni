@@ -22,8 +22,8 @@ Original license files are retained verbatim. These notices do not replace the t
 
 ## Scope and adaptations
 
-The PunctumOmni code includes adaptations of OmniVideo-100K loaders, prompts, and scoring: portable model loading, a shared runner, benchmark-specific adapters, and reorganized outputs. The original source license is retained above. Third-party components retain their applicable licenses.
+Parts of the training and evaluation code are based on OmniVideo-100K. Its original license is retained above, and third-party components retain their respective licenses.
 
-EVA-Omni and Daily-Omni repository code licenses are retained as source notices; they do not establish annotation or video licenses. No license is assigned here to materials whose source does not specify one. OmniVideoBench's conflicting declarations remain unresolved; the applicable annotation terms require clarification before public redistribution.
+EVA-Omni and Daily-Omni repository code licenses are retained as source notices; they do not establish annotation or video licenses. No license is assigned here to materials whose source does not specify one. OmniVideoBench lists different licenses on GitHub and Hugging Face; refer to the source terms.
 
 Experiment annotation versions and any preprocessing are identified in the corresponding [benchmark guides](../benchmarks/). Source videos are not included.
