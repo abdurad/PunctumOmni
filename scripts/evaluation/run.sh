@@ -14,6 +14,6 @@ python -m evaluation.run \
   --family qwen25 \
   --benchmark punctumomni \
   --annotations data/PunctumOmni-Bench/test.json \
-  --video-dir /path/to/videos \
+  --video-dir data/PunctumOmni-Bench/videos \
   --output-dir results/qwen25 \
   --gpus 1

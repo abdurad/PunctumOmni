@@ -28,26 +28,13 @@ Install the PyTorch build appropriate for your GPU. Video processing also requir
 
 | Benchmark | Selection | Included annotations | Instructions |
 |---|---|---|---|
-| PunctumOmni-Bench | `--benchmark punctumomni` (default) | `data/PunctumOmni-Bench/test.json` | [Benchmark notes](../data/PunctumOmni-Bench/README.md) |
+| PunctumOmni-Bench | `--benchmark punctumomni` (default) | `data/PunctumOmni-Bench/test.json` | [Setup and command](../docs/benchmarks/punctumomni.md) |
 | NExT-GQA | `--benchmark nextgqa` | `data/nextgqa/test.parquet` | [Setup and command](../docs/benchmarks/nextgqa.md) |
 | CG-Bench Mini | `--benchmark cgbench` | `data/cgbench/cgbench_mini.json` | [Setup and command](../docs/benchmarks/cgbench.md) |
 | EVA-Omni | `--benchmark evaomni` | `data/evaomni/test_file.json` | [Setup and command](../docs/benchmarks/evaomni.md) |
 | RVG-Bench | `--benchmark rvgbench` | `data/rvgbench/annotations.jsonl` | [Setup and command](../docs/benchmarks/rvgbench.md) |
 
 Each benchmark uses its own prompt and scoring. Users download videos from the respective source repositories; no media is included here.
-
-## PunctumOmni-Bench videos
-
-Annotations are included in `data/PunctumOmni-Bench/test.json`. Our benchmark video release is coming soon. For now, obtain source videos from [ChronusAV](https://huggingface.co/datasets/mxxxxxxxxxxxxxxxxx/ChronusAV/tree/main/raw_videos), following its access conditions, and place the required MP4 files together in a directory:
-
-```text
-/path/to/videos/
-├── <Video_id>.mp4
-├── <Video_id>.mp4
-└── ...
-```
-
-Pass this directory as `--video-dir`.
 
 ## Run evaluation
 
@@ -60,7 +47,7 @@ python -m evaluation.run \
   --model Punctum2.5-Omni-SFT \
   --family qwen25 \
   --benchmark punctumomni \
-  --video-dir /path/to/videos \
+  --video-dir data/PunctumOmni-Bench/videos \
   --output-dir results/punctum25_sft \
   --gpus 1
 ```

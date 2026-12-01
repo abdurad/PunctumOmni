@@ -4,16 +4,16 @@ The 5,553 test annotations are included in `data/nextgqa/test.parquet`. Install 
 
 ## Videos
 
-Download the raw videos using the [official NExT-GQA instructions](https://github.com/doc-doc/NExT-GQA#preparation). Keep their batch directories:
+Download the full videos using the [official instructions](https://github.com/doc-doc/NExT-GQA#preparation). Keep the batch subdirectories. Place them beside the annotations in a `videos/` directory:
 
 ```text
-/path/to/videos/
-├── <batch_id>/
-│   └── <video_id>.mp4
-└── ...
+data/nextgqa/
+├── test.parquet
+└── videos/
+    └── <batch_id>/<video_id>.mp4
 ```
 
-Pass `/path/to/videos` as `--video-dir`. Do not extract only the annotated segments; evaluate using the full videos.
+Use `--video-dir data/nextgqa/videos`. Videos are downloaded separately and are not included in this repository.
 
 ## Run
 
@@ -24,7 +24,7 @@ python -m evaluation.run \
   --benchmark nextgqa \
   --model Punctum2.5-Omni-SFT \
   --family qwen25 \
-  --video-dir /path/to/videos \
+  --video-dir data/nextgqa/videos \
   --output-dir results/nextgqa/punctum25_sft \
   --gpus 1
 ```
@@ -43,3 +43,7 @@ python -m evaluation.score \
   --predictions results/nextgqa/punctum25_sft/predictions \
   --output-dir results/nextgqa/punctum25_sft/scores
 ```
+
+## Attribution and license
+
+Annotations are from [NExT-GQA](https://github.com/doc-doc/NExT-GQA), by Junbin Xiao, Angela Yao, Yicong Li, and Tat-Seng Chua (CVPR 2024). The upstream [MIT license](../licenses/nextgqa/LICENSE) is retained. Third-party annotations retain their source terms.

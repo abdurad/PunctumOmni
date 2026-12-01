@@ -4,7 +4,16 @@ The 3,000 annotations used in our experiments are included in `data/cgbench/cgbe
 
 ## Videos
 
-Download the videos from the [official source](https://github.com/CG-Bench/CG-Bench). Pass `/path/to/CG-Bench/videos` as `--video-dir`. Preserve the released filenames and subdirectories. Media are not included in this repository.
+Download the videos from the [official source](https://github.com/CG-Bench/CG-Bench). Keep the original video filenames. Place them beside the annotations in a `videos/` directory:
+
+```text
+data/cgbench/
+├── cgbench_mini.json
+└── videos/
+    └── <video_uid>.mp4
+```
+
+Use `--video-dir data/cgbench/videos`. Videos are downloaded separately and are not included in this repository.
 
 ## Run
 
@@ -15,7 +24,7 @@ python -m evaluation.run \
   --benchmark cgbench \
   --model Punctum2.5-Omni-SFT \
   --family qwen25 \
-  --video-dir /path/to/CG-Bench/videos \
+  --video-dir data/cgbench/videos \
   --output-dir results/cgbench/punctum25_sft \
   --gpus 1
 ```
@@ -34,3 +43,7 @@ python -m evaluation.score \
   --predictions results/cgbench/punctum25_sft/predictions \
   --output-dir results/cgbench/punctum25_sft/scores
 ```
+
+## Attribution and license
+
+Annotations are from [CG-Bench](https://github.com/CG-Bench/CG-Bench) and its [Hugging Face dataset](https://huggingface.co/datasets/CG-Bench/CG-Bench). The source dataset card declares MIT and specifies additional access conditions. Video copyrights remain with their original creators or platforms; annotations are not relicensed under this repository’s code license.

@@ -4,7 +4,16 @@ The 1,027 annotations used in our experiments are included in `data/evaomni/test
 
 ## Videos
 
-Download the videos from the [official source](https://huggingface.co/datasets/VisionXLab/EvaOmni-Dataset/tree/5a1cc2051e7a7e9264f03bc9e31a2fd23dc38654/resized_video). Pass `/path/to/EvaOmni/resized_video` as `--video-dir`. Preserve the released filenames and subdirectories. Media are not included in this repository.
+Download the [released resized videos](https://huggingface.co/datasets/VisionXLab/EvaOmni-Dataset/tree/5a1cc2051e7a7e9264f03bc9e31a2fd23dc38654/resized_video). Keep their three-digit video filenames. Place them beside the annotations in a `videos/` directory:
+
+```text
+data/evaomni/
+├── test_file.json
+└── videos/
+    └── <three-digit video_id>.mp4
+```
+
+Use `--video-dir data/evaomni/videos`. Videos are downloaded separately and are not included in this repository.
 
 ## Run
 
@@ -15,7 +24,7 @@ python -m evaluation.run \
   --benchmark evaomni \
   --model Punctum2.5-Omni-SFT \
   --family qwen25 \
-  --video-dir /path/to/EvaOmni/resized_video \
+  --video-dir data/evaomni/videos \
   --output-dir results/evaomni/punctum25_sft \
   --gpus 1
 ```
@@ -34,3 +43,7 @@ python -m evaluation.score \
   --predictions results/evaomni/punctum25_sft/predictions \
   --output-dir results/evaomni/punctum25_sft/scores
 ```
+
+## Attribution and license
+
+Annotations are from [VisionXLab/EvaOmni-Dataset](https://huggingface.co/datasets/VisionXLab/EvaOmni-Dataset), revision `5a1cc2051e7a7e9264f03bc9e31a2fd23dc38654`. The [EVA-Omni repository](https://github.com/VisionXLab/EvaOmni) code is MIT-licensed, but the upstream dataset card does not specify an annotation license. This copy does not assign a new license or imply that the code license covers annotations.

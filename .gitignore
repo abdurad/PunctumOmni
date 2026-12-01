@@ -10,3 +10,5 @@ __pycache__/
 *.wav
 *.flac
 /checkpoints/
+
+/data/*/videos/
