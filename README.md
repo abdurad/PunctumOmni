@@ -20,6 +20,24 @@
 
 This is the official repository for the paper **"PunctumOmni: An Evidence-Centric Audiovisual Question Answering Dataset for Temporally Grounded Omni-MLLMs"**.
 
+## Release status
+
+| Component | Status |
+|---|---|
+| PunctumOmni-Bench annotations | Uploaded to [Hugging Face](https://huggingface.co/datasets/abdurad/PunctumOmni); included in [`data/PunctumOmni-Bench/`](data/PunctumOmni-Bench/) |
+| PunctumOmni-Bench evaluation | GPU-tested with Punctum2.5-Omni-SFT, Punctum3-Omni-SFT, and Punctum-MiniCPM-SFT |
+| External grounding evaluation | NExT-GQA, CG-Bench Mini, EVA-Omni, and RVG-Bench prepared locally; CPU checks complete, GPU validation pending |
+| Model weights | Qwen2.5-based SFT, RL, and SFT+RL uploads confirmed; remaining model uploads to be confirmed |
+| Training annotations | Coming soon on Hugging Face |
+| SFT and RL training code | Coming soon |
+| Data-construction pipeline | Coming soon |
+| External QA benchmarks and additional baseline models | Planned |
+| Benchmark videos | Coming soon; source videos available through [ChronusAV](https://huggingface.co/datasets/mxxxxxxxxxxxxxxxxx/ChronusAV) |
+| Project page, arXiv paper, and leaderboard | Coming soon |
+| Dataset logo | Planned |
+
+See the [release checklist](docs/release_status.md) for remaining steps. Prepared locally does not indicate that a component has been published.
+
 ## License
 
 The code is licensed under the [PunctumOmni Research License](LICENSE) for noncommercial academic research and education. Commercial or production use requires separate written permission.

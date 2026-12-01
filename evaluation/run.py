@@ -9,20 +9,21 @@ import sys
 import time
 import traceback
 
-from .dataset import load_annotations
-from .prompts import build_prompt
+from .benchmarks import NAMES, get_benchmark
 from .score import DEFAULT_ANNOTATIONS, load_predictions, score_predictions
 
 
 def arguments():
-    parser = argparse.ArgumentParser(description='Evaluate models on PunctumOmni-Bench.')
+    parser = argparse.ArgumentParser(description='Evaluate models on PunctumOmni-Bench or external benchmarks.')
     parser.add_argument('--model', required=True, help='Local model directory or Hugging Face model ID')
     parser.add_argument('--subfolder', help='Model folder within a Hugging Face repository')
     parser.add_argument('--family', choices=('qwen25', 'qwen3', 'minicpm'), required=True)
-    parser.add_argument('--annotations', default=str(DEFAULT_ANNOTATIONS))
-    parser.add_argument('--video-dir', required=True, help='Directory containing <Video_id>.mp4 files')
+    parser.add_argument('--benchmark', choices=NAMES, default='punctumomni')
+    parser.add_argument('--annotations', help='Override the bundled benchmark annotations')
+    parser.add_argument('--video-dir', required=True, help='Benchmark video directory')
     parser.add_argument('--output-dir', required=True)
-    parser.add_argument('--prompt-style', choices=('detailed', 'simple'), default='detailed')
+    parser.add_argument('--prompt-style', choices=('detailed', 'simple'), default='detailed',
+                        help='Simple is available only for PunctumOmni-Bench')
     parser.add_argument('--gpus', type=int, default=1, help='Total number of GPUs to use')
     parser.add_argument('--gpus-per-model', type=int, default=1, help='GPUs for each model copy (Qwen only)')
     parser.add_argument('--max-frames', type=int, default=64)
@@ -34,13 +35,15 @@ def arguments():
 
 
 def prepare_samples(args):
-    samples = load_annotations(args.annotations, args.video_dir)
+    benchmark = get_benchmark(args.benchmark)
+    args.annotations = args.annotations or str(benchmark.DEFAULT_ANNOTATIONS)
+    samples = benchmark.load_annotations(args.annotations, args.video_dir)
     if args.limit is not None:
         samples = samples[:args.limit]
     for sample in samples:
         if not Path(sample['video_path']).is_file():
             raise FileNotFoundError(sample['video_path'])
-        sample['prompt'] = build_prompt(sample['Question'], sample['Choice'], args.prompt_style)
+        sample['prompt'] = benchmark.build_prompt(sample['Question'], sample['Choice'], args.prompt_style)
     return samples
 
 
@@ -108,7 +111,7 @@ def launch_workers(args, model_path):
             log = (output / 'worker_{}.log'.format(rank)).open('a')
             logs.append(log)
             command = [sys.executable, '-m', 'evaluation.run', '--model', model_path]
-            for key in ('family', 'annotations', 'video_dir', 'output_dir', 'prompt_style',
+            for key in ('family', 'benchmark', 'annotations', 'video_dir', 'output_dir', 'prompt_style',
                         'gpus', 'gpus_per_model', 'max_frames', 'max_new_tokens', 'limit'):
                 value = getattr(args, key)
                 if value is not None:
@@ -146,7 +149,7 @@ def main():
     output = Path(args.output_dir)
     output.mkdir(parents=True, exist_ok=True)
     settings = {key: getattr(args, key) for key in (
-        'model', 'subfolder', 'family', 'prompt_style', 'max_frames', 'max_new_tokens', 'limit',
+        'model', 'subfolder', 'family', 'benchmark', 'prompt_style', 'max_frames', 'max_new_tokens', 'limit',
     )}
     settings['annotations_sha256'] = hashlib.sha256(Path(args.annotations).read_bytes()).hexdigest()
     settings['video_dir'] = str(Path(args.video_dir).resolve())
@@ -166,10 +169,10 @@ def main():
         completed = [qid for qid, row in saved.items() if row['success']]
     (output / 'completed.json').write_text(json.dumps(completed) + '\n')
     resolved = resolve_model(args.model, args.subfolder)
-    print('Evaluating {} questions with the {} prompt.'.format(len(samples), args.prompt_style), flush=True)
+    print('Evaluating {} questions on {} with the {} prompt.'.format(len(samples), args.benchmark, args.prompt_style), flush=True)
     launch_workers(args, resolved)
     predictions = load_predictions([output / 'shards'], {s['question_id'] for s in samples})
-    result, scored = score_predictions(samples, predictions)
+    result, scored = score_predictions(samples, predictions, args.benchmark)
     (output / 'metrics.json').write_text(json.dumps(result, indent=2) + '\n')
     with (output / 'parsed_predictions.jsonl').open('w') as stream:
         for sample in scored:

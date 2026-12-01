@@ -1,15 +1,31 @@
 # Release preparation status
 
-This checklist tracks public release readiness, not whether research experiments have been completed.
+Updated: 2026-12-01. The main [README](../README.md#release-status) shows the current summary. This checklist distinguishes prepared code, completed checks, and uploads; an upload does not establish public availability.
 
-- [ ] Project page published
-- [ ] arXiv preprint available
-- [ ] Paper link available
-- [ ] Dataset published on Hugging Face
-- [ ] Selected model weights published on Hugging Face
-- [ ] Leaderboard available
-- [ ] Data construction code prepared and checked
-- [ ] Training configurations and instructions prepared and checked
-- [ ] Evaluation code and protocols prepared and checked
+## Completed
 
-Resource URLs and badge paths are tracked in `release_resources.json`. All unavailable resources currently have gray Coming soon badges with no destination link. The README will be prepared after the release contents are settled. The dataset logo will be designed separately under `assets/branding/`.
+- [x] Create the GitHub repository, header, author links, resource badges, and code license.
+- [x] Prepare PunctumOmni-Bench annotations: 784 questions with sequential question IDs.
+- [x] Upload benchmark annotations and a dataset card to the Hugging Face dataset repository.
+- [x] Prepare portable model loading, inference, parsing, and scoring for PunctumOmni-Bench.
+- [x] Complete detailed-prompt GPU evaluation for all three SFT model families. Qwen3 matches the reference scores exactly; Qwen2.5 and MiniCPM closely reproduce them.
+- [x] Prepare NExT-GQA, CG-Bench Mini, EVA-Omni, and RVG-Bench adapters, annotations, and instructions; complete CPU consistency checks.
+- [x] Prepare complete exports of the five PunctumOmni models and their loading checks.
+- [x] Confirm uploads for Punctum2.5-Omni-SFT, Punctum2.5-Omni-RL, and Punctum2.5-Omni-SFT-RL.
+
+## Remaining
+
+- [ ] GPU validation of external benchmark evaluation code.
+- [ ] Commit and push the recent benchmark extensions and updated data layout.
+- [ ] Prepare external QA evaluation and additional baseline-model adapters.
+- [ ] Prepare SFT/RL training scripts, configurations, and instructions.
+- [ ] Prepare data-construction code and prompts.
+- [ ] Release training annotations on Hugging Face.
+- [ ] Release benchmark videos; retain links to the official source in the meantime.
+- [ ] Confirm remaining model uploads and finalize the model cards.
+- [ ] Finalize annotation redistribution terms. Retain the supplied NExT-GQA and RVG-Bench notices; EVA-Omni's source dataset card does not specify an annotation license.
+- [ ] Publish the project page, arXiv/paper links, and leaderboard.
+- [ ] Prepare the dataset logo and finalize the main README.
+- [ ] Confirm intended public access to the code, dataset, and selected models.
+
+Resource URLs are tracked in [release_resources.json](release_resources.json). Update this checklist and the main README together as items are completed.

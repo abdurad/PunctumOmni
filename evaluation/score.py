@@ -2,12 +2,10 @@ import argparse
 import glob
 import json
 from pathlib import Path
-from .dataset import load_annotations
-from .metrics import evaluate
+from .benchmarks import NAMES, get_benchmark
+from .benchmarks.punctumomni import DEFAULT_ANNOTATIONS
 
-SCORES = ('accuracy', 'mIoU', 'joint@0.3', 'joint@0.5', 'joint@0.7')
 SUCCESS = {'success', 'ok', 'completed'}
-DEFAULT_ANNOTATIONS = Path(__file__).resolve().parents[1] / 'data' / 'test.json'
 
 
 def read_records(path):
@@ -81,17 +79,18 @@ def load_predictions(paths, expected_ids):
     return predictions
 
 
-def score_predictions(annotations, predictions):
+def score_predictions(annotations, predictions, benchmark='punctumomni'):
     missing = [r['question_id'] for r in annotations if r['question_id'] not in predictions]
     if missing:
         raise ValueError('Predictions are missing for {} questions. Complete inference before scoring.'.format(len(missing)))
-    rows = [dict(row, model_answer=predictions[row['question_id']]['model_answer'])
+    rows = [dict(row, model_answer=predictions[row['question_id']]['model_answer'],
+                 inference_success=predictions[row['question_id']]['success'])
             for row in annotations]
-    # Include every question; failed responses receive zero scores.
-    metrics, scored = evaluate(rows)
+    benchmark = get_benchmark(benchmark)
+    metrics, scored = benchmark.evaluate(rows)
     result = {
         'metric_unit': 'fraction', 'metrics': metrics,
-        'percentages': {key: metrics[key] * 100 for key in SCORES},
+        'percentages': {key: metrics[key] * 100 for key in benchmark.METRIC_NAMES},
         'coverage': {'expected': len(rows), 'saved': len(predictions),
                      'successful': sum(p['success'] for p in predictions.values()),
                      'failed': sum(not p['success'] for p in predictions.values()),
@@ -101,23 +100,22 @@ def score_predictions(annotations, predictions):
 
 
 def main():
-    parser = argparse.ArgumentParser(description='Score PunctumOmni-Bench predictions.')
-    parser.add_argument('--annotations', default=str(DEFAULT_ANNOTATIONS), help='Benchmark JSON array (default: data/test.json)')
+    parser = argparse.ArgumentParser(description='Score saved benchmark predictions.')
+    parser.add_argument('--benchmark', choices=NAMES, default='punctumomni')
+    parser.add_argument('--annotations', help='Override the bundled benchmark annotations')
     parser.add_argument('--predictions', nargs='+', required=True, help='Prediction files or a directory containing predictions.jsonl files')
     parser.add_argument('--output-dir', required=True, help='Directory for scores and parsed predictions')
     args = parser.parse_args()
-    annotations = load_annotations(args.annotations)
+    benchmark = get_benchmark(args.benchmark)
+    annotations = benchmark.load_annotations(args.annotations or benchmark.DEFAULT_ANNOTATIONS)
     predictions = load_predictions(args.predictions, {r['question_id'] for r in annotations})
-    result, scored = score_predictions(annotations, predictions)
+    result, scored = score_predictions(annotations, predictions, args.benchmark)
     output = Path(args.output_dir)
     output.mkdir(parents=True, exist_ok=True)
     (output / 'metrics.json').write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
     with (output / 'parsed_predictions.jsonl').open('w', encoding='utf-8') as stream:
         for row in scored:
-            fields = ['question_id', 'model_answer', 'Answer', 'start_time', 'end_time',
-                      'pred_answer', 'pred_start', 'pred_end', 'is_correct', 'iou',
-                      'joint@0.3', 'joint@0.5', 'joint@0.7', 'question_type', 'modality']
-            stream.write(json.dumps({k: row.get(k) for k in fields}, ensure_ascii=False) + '\n')
+            stream.write(json.dumps(row, ensure_ascii=False) + '\n')
     print(json.dumps({'coverage': result['coverage'], 'percentages': result['percentages']}, indent=2))
 
 
