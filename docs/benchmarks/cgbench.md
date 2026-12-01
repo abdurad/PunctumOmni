@@ -31,6 +31,6 @@ To score saved responses:
 ```bash
 python -m evaluation.score \
   --benchmark cgbench \
-  --predictions results/cgbench/punctum25_sft/shards \
-  --output-dir results/cgbench/punctum25_sft_rescored
+  --predictions results/cgbench/punctum25_sft/predictions \
+  --output-dir results/cgbench/punctum25_sft/scores
 ```

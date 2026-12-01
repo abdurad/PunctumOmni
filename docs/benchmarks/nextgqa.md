@@ -40,6 +40,6 @@ To score saved responses:
 ```bash
 python -m evaluation.score \
   --benchmark nextgqa \
-  --predictions results/nextgqa/punctum25_sft/shards \
-  --output-dir results/nextgqa/punctum25_sft_rescored
+  --predictions results/nextgqa/punctum25_sft/predictions \
+  --output-dir results/nextgqa/punctum25_sft/scores
 ```

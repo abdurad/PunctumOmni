@@ -52,8 +52,8 @@ def run_worker(args, samples):
 
     workers = args.gpus // args.gpus_per_model
     output = Path(args.output_dir)
-    shard = output / 'shards' / 'worker_{}'.format(args.worker)
-    shard.mkdir(parents=True, exist_ok=True)
+    worker_dir = output / 'predictions' / 'worker_{}'.format(args.worker)
+    worker_dir.mkdir(parents=True, exist_ok=True)
     completed = set(json.loads((output / 'completed.json').read_text()))
     assigned = [s for index, s in enumerate(samples)
                 if index % workers == args.worker and s['question_id'] not in completed]
@@ -62,7 +62,7 @@ def run_worker(args, samples):
     predictor = load_model(args.model, args.family, args.max_frames, args.max_new_tokens)
 
     # Flush each response so an interrupted run can continue without repeating it.
-    with (shard / 'predictions.jsonl').open('a', encoding='utf-8') as stream:
+    with (worker_dir / 'predictions.jsonl').open('a', encoding='utf-8') as stream:
         for sample in assigned:
             start = time.monotonic()
             row = {'question_id': sample['question_id'], 'status': 'success'}
@@ -163,14 +163,14 @@ def main():
             raise ValueError('Output directory already contains predictions. Use a new directory.')
         config.write_text(json.dumps(settings, indent=2) + '\n')
     completed = []
-    if args.resume and list((output / 'shards').rglob('predictions.jsonl')):
-        saved = load_predictions([output / 'shards'], {s['question_id'] for s in samples})
+    if args.resume and list((output / 'predictions').rglob('predictions.jsonl')):
+        saved = load_predictions([output / 'predictions'], {s['question_id'] for s in samples})
         completed = [qid for qid, row in saved.items() if row['success']]
     (output / 'completed.json').write_text(json.dumps(completed) + '\n')
     resolved = resolve_model(args.model)
     print('Evaluating {} questions on {} with the {} prompt.'.format(len(samples), args.benchmark, args.prompt_style), flush=True)
     launch_workers(args, resolved)
-    predictions = load_predictions([output / 'shards'], {s['question_id'] for s in samples})
+    predictions = load_predictions([output / 'predictions'], {s['question_id'] for s in samples})
     result, scored = score_predictions(samples, predictions, args.benchmark)
     (output / 'metrics.json').write_text(json.dumps(result, indent=2) + '\n')
     with (output / 'parsed_predictions.jsonl').open('w') as stream:

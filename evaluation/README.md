@@ -104,5 +104,5 @@ bash scripts/evaluation/run.sh
 - Add `--resume` to continue an interrupted run with the same settings and output directory.
 - Add `--limit 8` and use a separate output directory for a quick test.
 
-Scoring runs automatically after inference. The output directory contains `metrics.json` with the selected benchmark’s metrics (accuracy, mIoU, Joint scores, and breakdowns for PunctumOmni-Bench), plus `parsed_predictions.jsonl`, raw predictions under `shards/`, and worker logs.
+Scoring runs automatically after inference. The output directory contains `metrics.json` with the selected benchmark’s metrics (accuracy, mIoU, Joint scores, and breakdowns for PunctumOmni-Bench), plus `parsed_predictions.jsonl`, raw predictions under `predictions/`, and worker logs.
 

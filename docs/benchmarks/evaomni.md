@@ -31,6 +31,6 @@ To score saved responses:
 ```bash
 python -m evaluation.score \
   --benchmark evaomni \
-  --predictions results/evaomni/punctum25_sft/shards \
-  --output-dir results/evaomni/punctum25_sft_rescored
+  --predictions results/evaomni/punctum25_sft/predictions \
+  --output-dir results/evaomni/punctum25_sft/scores
 ```

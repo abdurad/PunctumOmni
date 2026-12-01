@@ -31,6 +31,6 @@ To score saved responses:
 ```bash
 python -m evaluation.score \
   --benchmark rvgbench \
-  --predictions results/rvgbench/punctum25_sft/shards \
-  --output-dir results/rvgbench/punctum25_sft_rescored
+  --predictions results/rvgbench/punctum25_sft/predictions \
+  --output-dir results/rvgbench/punctum25_sft/scores
 ```
