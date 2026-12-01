@@ -1,8 +1,7 @@
-<p align="center">
-  <img src="assets/branding/punctumomni-wordmark.svg" width="560" alt="PunctumOmni">
-</p>
-
-<h1 align="center">An Evidence-Centric Audiovisual Question Answering Dataset for Temporally Grounded Omni-MLLMs</h1>
+<h1 align="center">
+  <img src="assets/branding/punctumomni-wordmark.svg" width="560" alt="PunctumOmni"><br>
+  An Evidence-Centric Audiovisual Question Answering Dataset for Temporally Grounded Omni-MLLMs
+</h1>
 
 <p align="center">
   <!-- Replace each # with the author's webpage or Google Scholar URL. -->
