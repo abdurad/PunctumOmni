@@ -116,4 +116,4 @@ Scoring runs automatically after inference. The output directory contains `metri
 | TimeLens | Native grounding pipeline | [Model guide](../docs/models/timelens.md) |
 | Gemini | Gemini API | [API guide](../docs/models/gemini.md) |
 
-Follow each guide for environment setup, weights, and its launch command. Uni-MoE has completed GPU validation; the new wrappers await GPU/API validation.
+Follow each guide for environment setup, weights, and its launch command.

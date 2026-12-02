@@ -33,5 +33,3 @@ Generation uses temperature 0, a maximum output length of 16,384 tokens, and the
 ## Results
 
 The output directory contains `metrics.json`, `parsed_predictions.jsonl`, raw responses and token usage under `predictions/`, and prepared media under `media_cache/`. Add `--score-only` to recompute metrics without API requests.
-
-The public API wrapper has not been validated with a paid API run.

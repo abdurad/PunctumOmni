@@ -58,5 +58,3 @@ Use `--gpus 8` for eight independent GPU workers. Add `--limit 8` for a quick ch
 ## Results
 
 The output directory contains `metrics.json`, `parsed_predictions.jsonl`, worker logs, and raw responses under `predictions/`. Add `--score-only` to the Python command to recompute scores without loading the model.
-
-This release wrapper has not yet been validated in a new GPU run.
