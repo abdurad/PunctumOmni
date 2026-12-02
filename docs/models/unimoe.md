@@ -11,7 +11,27 @@ git clone https://github.com/HITsz-TMG/Uni-MoE.git external/Uni-MoE
 git -C external/Uni-MoE checkout 6f18a7aedfdc3ade10cd1a992e28b29d1650db38
 ```
 
-Prepare a separate environment following the [official instructions](https://github.com/HITsz-TMG/Uni-MoE/tree/master/Uni-MoE-2#2-set-up-environment). The wrapper was checked with Python 3.11 and Transformers 4.51.3. Ensure `ffmpeg` and `ffprobe` are on your PATH.
+Use a separate Python 3.11 environment with PyTorch 2.7.1 and matching TorchVision installed for your GPU platform. Our successful evaluation used ROCm 6.2.4 and DeepSpeed 0.17.1. Install the following dependencies:
+
+```bash
+python -m pip install \
+  transformers==4.51.3 \
+  tokenizers==0.21.4 \
+  huggingface-hub==0.33.0 \
+  accelerate==1.7.0 \
+  numpy==1.26.4 \
+  av==15.0.0 \
+  decord==0.6.0 \
+  librosa==0.11.0 \
+  soundfile==0.13.1 \
+  pillow==11.2.1 \
+  einops==0.8.1 \
+  timm==1.0.15 \
+  safetensors==0.5.3 \
+  sentencepiece==0.2.0
+```
+
+These versions were validated with the existing GPU environment; installation from an empty environment has not been tested. The [official environment instructions](https://github.com/HITsz-TMG/Uni-MoE/tree/master/Uni-MoE-2#2-set-up-environment) reference a requirements file absent from the source revision above. Ensure `ffmpeg` and `ffprobe` are on your PATH.
 
 ## Compatibility edits
 
