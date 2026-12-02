@@ -1,5 +1,5 @@
 <h2 align="center">
-  <img src="assets/branding/punctumomni-wordmark.svg" width="560" alt="PunctumOmni"><br>
+  <img src="assets/branding/punctumomni-wordmark.png" width="560" alt="PunctumOmni"><br>
   An Evidence-Centric Audiovisual Question Answering Dataset<br> for Temporally Grounded Omni-MLLMs
 </h2>
 
