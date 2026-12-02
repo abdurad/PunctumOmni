@@ -1,7 +1,6 @@
 <h1 align="center">
   <img src="assets/branding/punctumomni-wordmark.svg" width="560" alt="PunctumOmni"><br>
-  An Evidence-Centric Audiovisual Question Answering Dataset<br>
-  for Temporally Grounded Omni-MLLMs
+  An Evidence-Centric Audiovisual Question Answering<br> Dataset for Temporally Grounded Omni-MLLMs
 </h1>
 
 <p align="center">
