@@ -1,6 +1,6 @@
 # Gemini
 
-This API wrapper evaluates PunctumOmni-Bench using 64 uniformly sampled, timestamped frames and the complete audio track. It uses the detailed benchmark prompt and reports accuracy, mIoU, and Joint@0.5.
+This API wrapper evaluates PunctumOmni-Bench using 64 uniformly sampled, timestamped frames and the complete audio track. It reports accuracy, mIoU, and Joint@0.5.
 
 ## Setup
 
@@ -24,7 +24,7 @@ Download the videos following the [PunctumOmni-Bench guide](../benchmarks/punctu
 bash scripts/evaluation/run_gemini.sh
 ```
 
-Set `--model` in the script to the API model ID available to your account. The public wrapper uses Google's [Gemini API](https://ai.google.dev/api/generate-content); the paper runs used an institutional gateway. Model access and model versions may differ.
+Set `--model` in the script to the API model ID available to your account. The public wrapper uses Google's [Gemini API](https://ai.google.dev/api/generate-content). Model access and model versions may differ.
 
 Use `--limit 8` for a small check. Add `--resume` to continue a run, or `--prepare-only` to prepare media without API requests. Use `--workers 4` to control concurrent requests. If original WAV sidecars are available, supply their directory with `--audio-dir`; otherwise audio is extracted from the MP4 files.
 
