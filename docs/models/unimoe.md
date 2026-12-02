@@ -31,7 +31,7 @@ python -m pip install \
   sentencepiece==0.2.0
 ```
 
-These versions were validated with the existing GPU environment; installation from an empty environment has not been tested. The [official environment instructions](https://github.com/HITsz-TMG/Uni-MoE/tree/master/Uni-MoE-2#2-set-up-environment) reference a requirements file absent from the source revision above. Ensure `ffmpeg` and `ffprobe` are on your PATH.
+These versions were validated with the existing GPU environment. The [official environment instructions](https://github.com/HITsz-TMG/Uni-MoE/tree/master/Uni-MoE-2#2-set-up-environment) reference a requirements file. Ensure `ffmpeg` and `ffprobe` are on your PATH.
 
 ## Compatibility edits
 
