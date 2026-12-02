@@ -24,14 +24,6 @@ python -m pip install -r evaluation/requirements-minicpm.txt
 
 Install the PyTorch build appropriate for your GPU. Video processing also requires `ffmpeg` and `ffprobe` on your PATH.
 
-## External baseline models
-
-| Model | Inference | Instructions |
-|---|---|---|
-| Uni-MoE-2.0-Omni | Standalone wrapper around official code | [Model guide](../docs/models/unimoe.md) |
-
-Follow the model guide for setup and its model-specific launch command.
-
 ## Benchmarks
 
 | Benchmark | Selection | Included annotations | Instructions |
@@ -111,3 +103,10 @@ bash scripts/evaluation/run.sh
 
 Scoring runs automatically after inference. The output directory contains `metrics.json` with the selected benchmark’s metrics (accuracy, mIoU, Joint scores, and breakdowns for PunctumOmni-Bench), plus `parsed_predictions.jsonl`, raw predictions under `predictions/`, and worker logs.
 
+## External baseline models
+
+| Model | Inference | Instructions |
+|---|---|---|
+| Uni-MoE-2.0-Omni | Standalone wrapper around official code | [Model guide](../docs/models/unimoe.md) |
+
+Follow the model guide for setup and its model-specific launch command.
