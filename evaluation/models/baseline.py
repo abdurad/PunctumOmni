@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[2]
 TASKS = {'chronus': ('grounding', 'mcq'), 'timer1': ('grounding', 'mcq'),
          'timelens': ('grounding',), 'videochatr1': ('gqa',),
          'omnivideo': ('mcq',), 'omniagent': ('MCQ', 'TR')}
-CHECKPOINTS = {'chronus': 'ChronusOmni', 'timer1': 'Time-R1-7B', 'timelens': 'TimeLens-8B',
+CHECKPOINTS = {'chronus': 'ChronusOmni', 'timer1': 'Time-R1-7B', 'timelens': 'TimeLens-7B',
                'videochatr1': 'VideoChat-R1_7B', 'omnivideo': 'OmniVideo-7B_Qwen2.5-Omni',
                'omniagent': 'OmniAgent-RL-7B'}
 
@@ -57,7 +57,7 @@ def prompt(name, task, row):
             return 'At which time interval can we find "' + question + '" taking place in the video? Give the timestamps in the fromat: From second{} to second{}.'
         return question + '\n' + '\n'.join(chr(65+i)+'. '+v for i, v in enumerate(row['options'])) + '\nAnswer with the option letter only.'
     if name == 'timelens':
-        return "Please find the visual event described by the sentence '{}', determining its starting and ending times. The format should be: 'The event happens in <start time> - <end time> seconds'.".format(question)
+        return "You are given a video with multiple frames. The numbers before each video frame indicate its sampling timestamp (in seconds). Please find the visual event described by the sentence '{}', determining its starting and ending times. The format should be: 'The event happens in <start time> - <end time> seconds'.".format(question)
     if name == 'videochatr1':
         template = source_constant(EXTERNAL / 'VideoChat-R1/Videochat-R1/src_eval/eval_prompts.py', 'GQA_THINK_ANSWER_GLUE')
         return template.replace('[QUESTION]', question).replace('[OPTION]', str(row['options']))
