@@ -12,3 +12,13 @@ __pycache__/
 /checkpoints/
 
 /data/*/videos/
+
+/external/
+
+# Local development archives.
+/.local/
+
+# Local Uni-MoE setup helpers.
+/scripts/evaluation/setup_unimoe.sh
+/evaluation/requirements/unimoe.txt
+/evaluation/models/patches/unimoe.patch

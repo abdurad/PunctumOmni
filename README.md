@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/badges/project-page.svg" alt="Project Page">
+  <a href="https://abdurad.github.io/PunctumOmni/"><img src="assets/badges/project-page.svg" alt="Project Page"></a>
   <img src="assets/badges/arxiv.svg" alt="arXiv">
   <img src="assets/badges/paper.svg" alt="Paper">
   <a href="https://huggingface.co/datasets/abdurad/PunctumOmni"><img src="assets/badges/dataset.svg" alt="Dataset"></a>
@@ -34,7 +34,7 @@ This is the official repository for the paper **"PunctumOmni: An Evidence-Centri
 | Training annotations | Coming soon on Hugging Face |
 | SFT and RL training code | Coming soon |
 | Data-construction pipeline | Coming soon |
-| External QA benchmarks and additional baseline models | Ten external QA benchmark adapters and guides prepared locally; CPU consistency checks complete, GPU validation pending |
+| External QA benchmarks and additional baseline models | Ten external QA adapters prepared; Daily-Omni, WorldSense, and OmniVideo-Test GPU-checked. [Uni-MoE](docs/models/unimoe.md) has a standalone wrapper around the official implementation; GPU validation pending. |
 | Benchmark videos | Coming soon; source videos available through [ChronusAV](https://huggingface.co/datasets/mxxxxxxxxxxxxxxxxx/ChronusAV) |
 | Project page, arXiv paper, and leaderboard | Coming soon |
 | Dataset logo | Planned |

@@ -10,13 +10,18 @@ import time
 import traceback
 
 from .benchmarks import NAMES, get_benchmark
+from .models import FAMILIES
 from .score import DEFAULT_ANNOTATIONS, load_predictions, score_predictions
 
 
-def arguments():
+def arguments(family=None, default_model=None, **defaults):
     parser = argparse.ArgumentParser(description='Evaluate models on PunctumOmni-Bench or external benchmarks.')
-    parser.add_argument('--model', required=True, help='PunctumOmni model name, Hugging Face model ID, or local checkpoint path')
-    parser.add_argument('--family', choices=('qwen25', 'qwen3', 'minicpm'), required=True)
+    parser.add_argument('--model', required=default_model is None, default=default_model,
+                        help='Model name, Hugging Face model ID, or local checkpoint path')
+    if family is None:
+        parser.add_argument('--family', choices=FAMILIES, required=True)
+    else:
+        parser.add_argument('--family', choices=(family,), default=family, help=argparse.SUPPRESS)
     parser.add_argument('--benchmark', choices=NAMES, default='punctumomni')
     parser.add_argument('--annotations', help='Override the bundled benchmark annotations')
     parser.add_argument('--video-dir', required=True, help='Benchmark video directory')
@@ -24,12 +29,13 @@ def arguments():
     parser.add_argument('--prompt-style', choices=('detailed', 'simple'), default='detailed',
                         help='Simple is available only for PunctumOmni-Bench')
     parser.add_argument('--gpus', type=int, default=1, help='Total number of GPUs to use')
-    parser.add_argument('--gpus-per-model', type=int, default=1, help='GPUs for each model copy (Qwen only)')
+    parser.add_argument('--gpus-per-model', type=int, default=1, help='GPUs for each model copy')
     parser.add_argument('--max-frames', type=int, default=64)
     parser.add_argument('--max-new-tokens', type=int, help='Override the model generation length')
     parser.add_argument('--limit', type=int, help='Evaluate only the first N questions for a quick check')
     parser.add_argument('--resume', action='store_true', help='Continue an interrupted run')
     parser.add_argument('--worker', type=int, help=argparse.SUPPRESS)
+    parser.set_defaults(**defaults)
     return parser.parse_args()
 
 
@@ -46,7 +52,7 @@ def prepare_samples(args):
     return samples
 
 
-def run_worker(args, samples):
+def run_worker(args, samples, model_loader=None):
     import torch
     from .models import load_model
 
@@ -59,7 +65,8 @@ def run_worker(args, samples):
                 if index % workers == args.worker and s['question_id'] not in completed]
     if not assigned:
         return
-    predictor = load_model(args.model, args.family, args.max_frames, args.max_new_tokens)
+    loader = model_loader or load_model
+    predictor = loader(args.model, args.family, args.max_frames, args.max_new_tokens)
 
     # Flush each response so an interrupted run can continue without repeating it.
     with (worker_dir / 'predictions.jsonl').open('a', encoding='utf-8') as stream:
@@ -81,7 +88,7 @@ def run_worker(args, samples):
             torch.cuda.empty_cache()
 
 
-def launch_workers(args, model_path):
+def launch_workers(args, model_path, entrypoint='evaluation.run'):
     import torch
 
     available = torch.cuda.device_count()
@@ -109,7 +116,7 @@ def launch_workers(args, model_path):
                 env.pop(key, None)
             log = (output / 'worker_{}.log'.format(rank)).open('a')
             logs.append(log)
-            command = [sys.executable, '-m', 'evaluation.run', '--model', model_path]
+            command = [sys.executable, '-m', entrypoint, '--model', model_path]
             for key in ('family', 'benchmark', 'annotations', 'video_dir', 'output_dir', 'prompt_style',
                         'gpus', 'gpus_per_model', 'max_frames', 'max_new_tokens', 'limit'):
                 value = getattr(args, key)
@@ -131,8 +138,7 @@ def launch_workers(args, model_path):
             log.close()
 
 
-def main():
-    args = arguments()
+def evaluate(args, model_loader=None, entrypoint='evaluation.run'):
     if args.gpus < 1 or args.gpus_per_model < 1 or args.gpus % args.gpus_per_model:
         raise ValueError('--gpus must be a positive multiple of --gpus-per-model')
     if args.max_frames < 1 or (args.limit is not None and args.limit < 1):
@@ -141,7 +147,7 @@ def main():
         raise ValueError('--max-new-tokens must be positive')
     samples = prepare_samples(args)
     if args.worker is not None:
-        return run_worker(args, samples)
+        return run_worker(args, samples, model_loader=model_loader)
 
     from .models import resolve_model
 
@@ -169,7 +175,10 @@ def main():
     (output / 'completed.json').write_text(json.dumps(completed) + '\n')
     resolved = resolve_model(args.model)
     print('Evaluating {} questions on {} with the {} prompt.'.format(len(samples), args.benchmark, args.prompt_style), flush=True)
-    launch_workers(args, resolved)
+    if entrypoint == 'evaluation.run':
+        launch_workers(args, resolved)
+    else:
+        launch_workers(args, resolved, entrypoint=entrypoint)
     predictions = load_predictions([output / 'predictions'], {s['question_id'] for s in samples})
     result, scored = score_predictions(samples, predictions, args.benchmark)
     (output / 'metrics.json').write_text(json.dumps(result, indent=2) + '\n')
@@ -179,6 +188,10 @@ def main():
     print(json.dumps({'coverage': result['coverage'], 'percentages': result['percentages']}, indent=2))
     if result['coverage']['failed']:
         raise RuntimeError('Some questions failed. Check worker logs, then rerun with --resume.')
+
+
+def main():
+    evaluate(arguments())
 
 
 if __name__ == '__main__':

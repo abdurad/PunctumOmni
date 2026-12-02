@@ -1,6 +1,6 @@
 # Release preparation status
 
-Updated: 2026-12-01. The main [README](../README.md#release-status) shows the current summary. This checklist distinguishes prepared code, completed checks, and uploads; an upload does not establish public availability.
+Updated: 2026-12-02. The main [README](../README.md#release-status) shows the current summary. This checklist distinguishes prepared code, completed checks, and uploads; an upload does not establish public availability.
 
 ## Completed
 
@@ -17,10 +17,13 @@ Updated: 2026-12-01. The main [README](../README.md#release-status) shows the cu
 
 - [x] Audit benchmark source licenses and retain additional OmniVideo-100K, EVA-Omni, Daily-Omni, and VALOR license files with scope notes.
 
+- [x] Check the release Qwen2.5 SFT model on PunctumOmni-Bench and RVG-Bench with the portable code: all predictions successful; scores closely reproduce the paper.
+- [x] Check Daily-Omni, WorldSense, and OmniVideo-Test on GPUs with the release Qwen2.5 SFT model: full successful coverage and exact saved accuracy scores.
+- [x] Prepare a standalone Uni-MoE wrapper around the official implementation, including manual source/checkpoint setup guidance, saving/resuming, scoring, and a launch script. CPU preprocessing checked against the original adapter; GPU validation pending.
+
 ## Remaining
 
 - [ ] GPU validation of external benchmark evaluation code.
-- [ ] Commit and push the recent benchmark extensions and updated data layout.
 - [ ] Validate external QA evaluation on GPUs and prepare additional baseline-model adapters.
 - [ ] Prepare SFT/RL training scripts, configurations, and instructions.
 - [ ] Prepare data-construction code and prompts.
