@@ -34,7 +34,8 @@ This is the official repository for the paper **"PunctumOmni: An Evidence-Centri
 | Training annotations | Coming soon on Hugging Face |
 | SFT and RL training code | Coming soon |
 | Data-construction pipeline | Coming soon |
-| External QA benchmarks and additional baseline models | Ten external QA adapters implemented; Daily-Omni, WorldSense, and OmniVideo-Test GPU-tested. [Uni-MoE](docs/models/unimoe.md) GPU-tested on all 784 PunctumOmni-Bench questions, reproducing the reported scores. |
+| External QA benchmarks | Ten adapters implemented; Daily-Omni, WorldSense, and OmniVideo-Test GPU-tested |
+| External baseline models | [Wrappers and guides](evaluation/README.md#external-baseline-models) prepared for Uni-MoE, ChronusOmni, OmniAgent, OmniVideo, Time-R1, VideoChat-R1, TimeLens, and Gemini. Uni-MoE GPU-tested; remaining GPU/API checks pending. |
 | Benchmark videos | Coming soon; source videos available through [ChronusAV](https://huggingface.co/datasets/mxxxxxxxxxxxxxxxxx/ChronusAV) |
 | Project page, arXiv paper, and leaderboard | Project-page draft prepared; publication, paper links, and leaderboard coming soon |
 | Dataset logo | Included in the repository header |

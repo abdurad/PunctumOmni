@@ -107,6 +107,13 @@ Scoring runs automatically after inference. The output directory contains `metri
 
 | Model | Inference | Instructions |
 |---|---|---|
-| Uni-MoE-2.0-Omni | Standalone wrapper around official code | [Model guide](../docs/models/unimoe.md) |
+| Uni-MoE-2.0-Omni | Official model classes | [Model guide](../docs/models/unimoe.md) |
+| ChronusOmni | Official audiovisual pipeline | [Model guide](../docs/models/chronus.md) |
+| OmniAgent | Native agent evaluator | [Model guide](../docs/models/omniagent.md) |
+| OmniVideo | Qwen2.5-Omni audiovisual pipeline | [Model guide](../docs/models/omnivideo.md) |
+| Time-R1 | Official vLLM pipeline | [Model guide](../docs/models/timer1.md) |
+| VideoChat-R1 | Official grounded-QA pipeline | [Model guide](../docs/models/videochatr1.md) |
+| TimeLens | Native grounding pipeline | [Model guide](../docs/models/timelens.md) |
+| Gemini | Gemini API | [API guide](../docs/models/gemini.md) |
 
-Follow the model guide for setup and its model-specific launch command.
+Follow each guide for environment setup, weights, and its launch command. Uni-MoE has completed GPU validation; the new wrappers await GPU/API validation.

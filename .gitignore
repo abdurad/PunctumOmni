@@ -22,3 +22,6 @@ __pycache__/
 /scripts/evaluation/setup_unimoe.sh
 /evaluation/requirements/unimoe.txt
 /evaluation/models/patches/unimoe.patch
+
+/evaluation/models/gemini.py
+/scripts/evaluation/run_gemini.sh

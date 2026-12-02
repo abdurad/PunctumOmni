@@ -24,10 +24,13 @@ Updated: 2026-12-02. The main [README](../README.md#release-status) shows the cu
 - [x] Prepare the dataset logo and include it in the main README.
 - [x] Prepare a local project-page draft.
 
+- [x] Prepare ChronusOmni, OmniAgent, OmniVideo, Time-R1, VideoChat-R1, and TimeLens wrappers, launch scripts, and model guides. Replay nine task/model combinations against saved outputs on CPU.
+- [x] Prepare a separate Gemini API wrapper and guide with terminal-supplied credentials; verify request assembly without API calls.
+
 ## Remaining
 
 - [ ] GPU validation of external benchmark evaluation code.
-- [ ] Validate external QA evaluation on GPUs and prepare additional baseline-model adapters.
+- [ ] Complete external QA GPU checks and validate the new baseline wrappers on GPUs; validate Gemini with an API run.
 - [ ] Prepare SFT/RL training scripts, configurations, and instructions.
 - [ ] Prepare data-construction code and prompts.
 - [ ] Release training annotations on Hugging Face.
