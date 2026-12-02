@@ -13,13 +13,16 @@ Updated: 2026-12-02. The main [README](../README.md#release-status) shows the cu
 - [x] Prepare complete exports of the five PunctumOmni models and their loading checks.
 - [x] Confirm uploads for Punctum2.5-Omni-SFT, Punctum2.5-Omni-RL, and Punctum2.5-Omni-SFT-RL.
 
-- [x] Prepare the ten external QA benchmark adapters, experiment annotation files, and video setup guides; all ten reproduce saved SFT accuracy scores on CPU. GPU validation pending.
+- [x] Prepare the ten external QA benchmark adapters, experiment annotation files, and video setup guides; all ten reproduce saved SFT accuracy scores on CPU. Daily-Omni, WorldSense, and OmniVideo-Test also checked on GPUs.
 
 - [x] Audit benchmark source licenses and retain additional OmniVideo-100K, EVA-Omni, Daily-Omni, and VALOR license files with scope notes.
 
 - [x] Check the release Qwen2.5 SFT model on PunctumOmni-Bench and RVG-Bench with the portable code: all predictions successful; scores closely reproduce the paper.
 - [x] Check Daily-Omni, WorldSense, and OmniVideo-Test on GPUs with the release Qwen2.5 SFT model: full successful coverage and exact saved accuracy scores.
-- [x] Prepare a standalone Uni-MoE wrapper around the official implementation, including manual source/checkpoint setup guidance, saving/resuming, scoring, and a launch script. CPU preprocessing checked against the original adapter; GPU validation pending.
+- [x] Prepare a standalone Uni-MoE wrapper around the official implementation, including manual source/checkpoint setup guidance, saving/resuming, scoring, and a launch script. CPU preprocessing checked against the original adapter. Full GPU evaluation completed with 784 successful predictions and no failures; accuracy, mIoU, and Joint@0.5 reproduce the reported scores at two decimal places. Tested dependency versions documented in the model guide.
+
+- [x] Prepare the dataset logo and include it in the main README.
+- [x] Prepare a local project-page draft.
 
 ## Remaining
 
@@ -32,7 +35,7 @@ Updated: 2026-12-02. The main [README](../README.md#release-status) shows the cu
 - [ ] Confirm remaining model uploads and finalize the model cards.
 - [ ] Finalize annotation redistribution terms. Retain the supplied NExT-GQA and RVG-Bench notices; EVA-Omni, LVOmniBench, and AVUT source cards do not specify annotation licenses; VALOR retains its source CC BY-NC license and research-use statement. OmniVideoBench has conflicting dataset-card and repository declarations.
 - [ ] Publish the project page, arXiv/paper links, and leaderboard.
-- [ ] Prepare the dataset logo and finalize the main README.
+- [ ] Finalize the main README.
 - [ ] Confirm intended public access to the code, dataset, and selected models.
 
 Resource URLs are tracked in [release_resources.json](release_resources.json). Update this checklist and the main README together as items are completed.

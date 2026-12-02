@@ -29,17 +29,17 @@ This is the official repository for the paper **"PunctumOmni: An Evidence-Centri
 |---|---|
 | PunctumOmni-Bench annotations | Uploaded to [Hugging Face](https://huggingface.co/datasets/abdurad/PunctumOmni); included in [`data/PunctumOmni-Bench/`](data/PunctumOmni-Bench/) |
 | PunctumOmni-Bench evaluation | GPU-tested with Punctum2.5-Omni-SFT, Punctum3-Omni-SFT, and Punctum-MiniCPM-SFT |
-| External grounding evaluation | NExT-GQA, CG-Bench Mini, EVA-Omni, and RVG-Bench prepared locally; CPU checks complete, GPU validation pending |
+| External grounding evaluation | NExT-GQA, CG-Bench Mini, EVA-Omni, and RVG-Bench implemented; CPU checks complete. RVG-Bench GPU-tested with Punctum2.5-Omni-SFT; remaining GPU checks pending |
 | Model weights | Qwen2.5-based SFT, RL, and SFT+RL uploads confirmed; remaining model uploads to be confirmed |
 | Training annotations | Coming soon on Hugging Face |
 | SFT and RL training code | Coming soon |
 | Data-construction pipeline | Coming soon |
-| External QA benchmarks and additional baseline models | Ten external QA adapters prepared; Daily-Omni, WorldSense, and OmniVideo-Test GPU-checked. [Uni-MoE](docs/models/unimoe.md) has a standalone wrapper around the official implementation; GPU validation pending. |
+| External QA benchmarks and additional baseline models | Ten external QA adapters implemented; Daily-Omni, WorldSense, and OmniVideo-Test GPU-tested. [Uni-MoE](docs/models/unimoe.md) GPU-tested on all 784 PunctumOmni-Bench questions, reproducing the reported scores. |
 | Benchmark videos | Coming soon; source videos available through [ChronusAV](https://huggingface.co/datasets/mxxxxxxxxxxxxxxxxx/ChronusAV) |
-| Project page, arXiv paper, and leaderboard | Coming soon |
-| Dataset logo | Planned |
+| Project page, arXiv paper, and leaderboard | Project-page draft prepared; publication, paper links, and leaderboard coming soon |
+| Dataset logo | Included in the repository header |
 
-See the [release checklist](docs/release_status.md) for remaining steps. Prepared locally does not indicate that a component has been published.
+See the [release checklist](docs/release_status.md) for remaining steps.
 
 ## Acknowledgements
 
