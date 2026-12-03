@@ -166,6 +166,8 @@ The code is licensed under the [PunctumOmni Research License](LICENSE) for nonco
 
 ## 📚 Citation
 
+If you use PunctumOmni in your research, please cite:
+
 ```bibtex
 @misc{radman2026punctumomni,
   title={PunctumOmni: An Evidence-Centric Audiovisual Question Answering Dataset for Temporally Grounded Omni-MLLMs},
