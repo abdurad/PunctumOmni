@@ -29,4 +29,15 @@ __pycache__/
 /docs/release_resources.json
 /docs/release_status.md
 
-/website/assets/videos/
+/website/assets/videos/*
+!/website/assets/videos/examples/
+!/website/assets/videos/examples/audio-evidence.mp4
+!/website/assets/videos/examples/visual-evidence.mp4
+!/website/assets/videos/examples/audiovisual-evidence.mp4
+!/website/assets/videos/examples/review-question-evidence.mp4
+!/website/assets/videos/examples/review-options-evidence.mp4
+!/website/assets/videos/examples/review-answer-evidence.mp4
+!/website/assets/videos/examples/review-evidence-evidence.mp4
+!/website/assets/videos/examples/review-modality-evidence.mp4
+!/website/assets/videos/examples/causal-evidence.mp4
+!/website/assets/videos/examples/contextual-evidence.mp4

@@ -18,7 +18,7 @@
   <!-- <img src="assets/badges/paper.svg" alt="Paper"> -->
   <a href="https://huggingface.co/datasets/abdurad/PunctumOmni"><img src="assets/badges/dataset.svg" alt="Dataset"></a>
   <a href="https://huggingface.co/abdurad/PunctumOmni"><img src="assets/badges/models.svg" alt="Models"></a>
-  <img src="assets/badges/leaderboard.svg" alt="Leaderboard">
+  <a href="https://abdurad.github.io/PunctumOmni/#results"><img src="assets/badges/leaderboard.svg" alt="Leaderboard"></a>
 </p>
 
 This is the official repository for the paper **"PunctumOmni: An Evidence-Centric Audiovisual Question Answering Dataset for Temporally Grounded Omni-MLLMs"**.
