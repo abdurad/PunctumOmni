@@ -25,3 +25,6 @@ __pycache__/
 
 /evaluation/models/gemini.py
 /scripts/evaluation/run_gemini.sh
+
+/docs/release_resources.json
+/docs/release_status.md

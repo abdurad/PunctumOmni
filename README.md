@@ -43,8 +43,6 @@ This is the official repository for the paper **"PunctumOmni: An Evidence-Centri
 - [ ] Data-construction pipeline code.
 - [ ] Project page, paper, and leaderboard.
 
-See the [release checklist](docs/release_status.md) for detailed progress.
-
 <a id="overview"></a>
 
 ## 🔎 Overview
