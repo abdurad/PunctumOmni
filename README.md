@@ -23,25 +23,49 @@
 
 This is the official repository for the paper **"PunctumOmni: An Evidence-Centric Audiovisual Question Answering Dataset for Temporally Grounded Omni-MLLMs"**.
 
-## News
+<a id="news"></a>
+
+## 📰 News
 
 - **2026.12.03:** Evaluation code for PunctumOmni-Bench and external benchmarks, together with external baseline model guides, is available in this repository.
 
-## Overview
+<a id="release-status"></a>
+
+## ✅ Release status
+
+- [x] PunctumOmni-Bench annotations and dataset card.
+- [x] Evaluation code for PunctumOmni-Bench and external benchmarks.
+- [x] External baseline evaluation wrappers and guides.
+- [x] Qwen2.5-based SFT, RL, and SFT+RL weights uploaded to Hugging Face.
+- [ ] Remaining model releases.
+- [ ] Training annotations and benchmark video download.
+- [ ] SFT and RL training code.
+- [ ] Data-construction pipeline code.
+- [ ] Project page, paper, and leaderboard.
+
+See the [release checklist](docs/release_status.md) for detailed progress.
+
+<a id="overview"></a>
+
+## 🔎 Overview
 
 **PunctumOmni** provides supervision for training omni-modal large language models (omni-MLLMs) to identify supporting temporal evidence and predict answers to audiovisual questions. It includes a training dataset and **PunctumOmni-Bench**, a human-reviewed benchmark that jointly evaluates answer correctness and supporting temporal evidence.
 
 PunctumOmni models are developed through supervised fine-tuning (SFT) of Qwen2.5-Omni, Qwen3-Omni, and MiniCPM-o-4.5, and reinforcement learning (RL) of Qwen2.5-Omni, using the training set of PunctumOmni.
 
-## Quick Navigation
+<a id="quick-navigation"></a>
+
+## 🧭 Quick Navigation
 
 - **[Installation](#installation)** — environment setup for inference and evaluation.
-- **[Using PunctumOmni Models](#using-punctumomni-models)** — checkpoints and model usage.
+- **[PunctumOmni Models](#punctumomni-models)** — checkpoints and model usage.
 - **[Evaluation on PunctumOmni-Bench](#evaluation-on-punctumomni-bench)** — benchmark setup and evaluation commands.
 - **[Training on PunctumOmni](#training-on-punctumomni)** — SFT and RL training resources (coming soon).
 - **[Data Construction](#data-construction)** — construction pipeline (coming soon).
 
-## Installation
+<a id="installation"></a>
+
+## 📦 Installation
 
 Clone the repository and enter its root directory:
 
@@ -68,7 +92,9 @@ python -m pip install -r evaluation/requirements-minicpm.txt
 
 Install the PyTorch build appropriate for your GPU. Video processing requires `ffmpeg` and `ffprobe` on your PATH. External baseline models use their own environments; follow the [model guides](evaluation/README.md#external-baseline-models).
 
-## Using PunctumOmni Models
+<a id="punctumomni-models"></a>
+
+## 🤖 PunctumOmni Models
 
 The models predict supporting temporal evidence and answers to audiovisual questions. Available checkpoints are hosted in our [Hugging Face model repository](https://huggingface.co/abdurad/PunctumOmni).
 
@@ -92,7 +118,9 @@ The evaluation code accepts a PunctumOmni model name, a Hugging Face base-model 
 
 Select `--family qwen25`, `--family qwen3`, or `--family minicpm` for the corresponding model family. A complete evaluation command is provided below.
 
-## Evaluation on PunctumOmni-Bench
+<a id="evaluation-on-punctumomni-bench"></a>
+
+## 📊 Evaluation on PunctumOmni-Bench
 
 Benchmark annotations are included in [`data/PunctumOmni-Bench/test.json`](data/PunctumOmni-Bench/test.json) and available on [Hugging Face](https://huggingface.co/datasets/abdurad/PunctumOmni). Benchmark video download is coming soon; source videos can currently be obtained from [ChronusAV](https://huggingface.co/datasets/mxxxxxxxxxxxxxxxxx/ChronusAV/tree/main/raw_videos).
 
@@ -112,22 +140,32 @@ Use `--gpus 8` for eight GPU workers or add `--resume` to continue an interrupte
 
 For external benchmarks and baseline models, see the [evaluation guide](evaluation/README.md).
 
-## Training on PunctumOmni
+<a id="training-on-punctumomni"></a>
+
+## 🏋️ Training on PunctumOmni
 
 Training annotations, SFT and RL scripts, configurations, and instructions are **coming soon**. Training annotations will be hosted on [Hugging Face](https://huggingface.co/datasets/abdurad/PunctumOmni), with code under [`training/`](training/).
 
-## Data Construction
+<a id="data-construction"></a>
+
+## 🛠️ Data Construction
 
 Coming soon.
 
-## Acknowledgements
+<a id="acknowledgements"></a>
+
+## 🙏 Acknowledgements
 
 We thank the authors of [OmniVideo-100K](https://github.com/MiG-NJU/OmniVideo-100K) for providing their training and evaluation code, the authors of [VideoAuto-R1](https://github.com/IVUL-KAUST/VideoAuto-R1) for their RL training framework, and the authors of [ChronusAV](https://huggingface.co/datasets/mxxxxxxxxxxxxxxxxx/ChronusAV) for making their audiovisual data available. We also thank the developers of [LLaMA-Factory](https://github.com/hiyouga/LLaMA-Factory), [Qwen2.5-Omni](https://huggingface.co/Qwen/Qwen2.5-Omni-7B), [Qwen3-Omni](https://huggingface.co/Qwen/Qwen3-Omni-30B-A3B-Instruct), and [MiniCPM-o-4.5](https://huggingface.co/openbmb/MiniCPM-o-4_5) for their models and tools, and the authors of the [external benchmarks](evaluation/README.md#benchmarks) for their evaluation resources.
 
-## License
+<a id="license"></a>
+
+## 📄 License
 
 The code is licensed under the [PunctumOmni Research License](LICENSE) for noncommercial academic research and education. Commercial or production use requires separate written permission. Upstream components and datasets retain their respective licenses; see the [benchmark guides](docs/benchmarks/) and [third-party license notices](docs/licenses/README.md).
 
-## Citation
+<a id="citation"></a>
+
+## 📚 Citation
 
 The citation will be added when the paper is available.
