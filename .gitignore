@@ -28,3 +28,5 @@ __pycache__/
 
 /docs/release_resources.json
 /docs/release_status.md
+
+!/website/assets/videos/teaser.mp4

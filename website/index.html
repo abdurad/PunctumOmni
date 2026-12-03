@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="PunctumOmni: an evidence-centric audiovisual question answering dataset, benchmark, and models for temporally grounded omni-MLLMs.">
+  <meta name="theme-color" content="#162d43">
+  <title>PunctumOmni — Grounding answers in audiovisual evidence</title>
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script defer src="assets/js/data.js"></script>
+  <script defer src="assets/js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#overview">Skip to content</a>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="#home" aria-label="PunctumOmni home"><img class="brand-logo" src="assets/images/punctumomni-wordmark.png" alt="PunctumOmni"></a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav" type="button">Menu <span aria-hidden="true">☰</span></button>
+      <nav id="main-nav" aria-label="Main navigation">
+        <a href="#overview">Overview</a><a href="#dataset">Dataset</a><a href="#models">Models</a><a href="#results">Results</a><a class="nav-code" href="https://github.com/abdurad/PunctumOmni">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero page-width" id="home" aria-labelledby="page-title">
+      <h1 id="page-title"><img class="hero-logo" src="assets/images/punctumomni-wordmark.png" alt="PunctumOmni"></h1>
+      <p class="paper-title">An Evidence-Centric Audiovisual Question Answering Dataset<br class="desktop-break"> for Temporally Grounded Omni-MLLMs</p>
+      <div class="authors" aria-label="Authors">
+        <a href="https://scholar.google.com/citations?user=IHrBjIEAAAAJ&amp;hl=en">Abduljalil Radman</a>
+        <span>Iram Fatima Aulakh</span>
+        <a href="https://scholar.google.com/citations?user=Iw3PdBIAAAAJ&amp;hl=fr">Ines Riahi</a>
+        <a href="https://scholar.google.com/citations?user=XnrVKRoAAAAJ&amp;hl=en">Zixin Guo</a>
+        <a href="https://scholar.google.com/citations?user=qQP6WXIAAAAJ&amp;hl=en">Jorma Laaksonen</a>
+      </div>
+      <div class="resource-links" aria-label="Project resources">
+        <button class="resource pending" disabled title="Paper link will be added when available"><span aria-hidden="true">▤</span> Paper <small>soon</small></button>
+        <button class="resource pending" disabled title="arXiv link will be added when available">arXiv <small>soon</small></button>
+        <a class="resource primary" href="https://huggingface.co/datasets/abdurad/PunctumOmni"><span aria-hidden="true">▦</span> Dataset</a>
+        <a class="resource" href="https://huggingface.co/abdurad/PunctumOmni"><span aria-hidden="true">◇</span> Models</a>
+        <a class="resource" href="https://github.com/abdurad/PunctumOmni"><span class="code-icon" aria-hidden="true">&lt;/&gt;</span> Code</a>
+        <a class="resource" href="#results"><span aria-hidden="true">▥</span> Leaderboard</a>
+      </div>
+
+      <div class="hero-evidence paper-teaser">
+        <div class="paper-teaser-grid">
+          <figure class="teaser-panel"><img src="assets/images/teaser-construction.png" alt="PunctumOmni construction pipeline: ChronusAV, QA generation, screening and refinement, training data and human-reviewed benchmark"></figure>
+          <div class="teaser-example">
+            <h2>Audiovisual evidence</h2>
+            <p class="teaser-question">Why does she cross the elastic cords that way?</p>
+            <p class="teaser-meta">Audio-Visual · Causal-Reasoning</p>
+            <video id="teaser-video" controls playsinline preload="metadata" aria-label="Paper teaser video: crossing elastic cords to make a keepsake display board">
+              <source src="assets/videos/teaser.mp4#t=69" type="video/mp4">
+              Your browser does not support embedded video. <a href="assets/videos/teaser.mp4">Download the video</a>.
+            </video>
+            <p class="teaser-cues"><strong>Visual cue:</strong> Crossed cords on a board<br><strong>Audio cue:</strong> Explanation of their purpose</p>
+            <ol class="teaser-choices">
+              <li class="correct">A. To create a display grid for keepsakes.</li>
+              <li>B. To add patterned elements to the surface.</li>
+              <li>C. To secure the adhesive backing.</li>
+              <li>D. To organize art tools efficiently.</li>
+            </ol>
+            <p class="teaser-reference">Reference evidence: <span class="time-code">[01:09–01:56]</span></p>
+          </div>
+          <figure class="teaser-panel"><img src="assets/images/teaser-grounding.png" alt="Paper teaser grounding comparison: reference interval, base IoU 6.4%, SFT 80.0%, direct RL 77.0%, SFT followed by RL 92.2%; all models answer A"></figure>
+        </div>
+      </div>
+      <p class="hero-takeaway">A correct answer is only part of the story. <strong>What evidence supports it?</strong></p>
+    </section>
+
+    <section class="overview section page-width" id="overview" aria-labelledby="overview-title">
+      <div class="section-heading centered-heading"><h2 id="overview-title">Overview</h2></div>
+      <div class="overview-copy abstract-copy"><p>Correct answers alone do not establish whether omni-modal large language models (omni-MLLMs) identify the audiovisual evidence supporting their predictions. We introduce <strong>PunctumOmni</strong>, a dataset constructed entirely with open-weight models that provides explicit supervision for temporal evidence grounding and answer prediction, together with <strong>PunctumOmni-Bench</strong>, a human-reviewed benchmark that jointly challenges both capabilities. Using the PunctumOmni dataset, we also develop PunctumOmni models through supervised fine-tuning (SFT) of Qwen2.5-Omni, Qwen3-Omni, and MiniCPM-o-4.5, and reinforcement learning (RL) of Qwen2.5-Omni, improving temporal evidence grounding and joint answer–evidence performance. On PunctumOmni-Bench, our Qwen2.5-Omni-based PunctumOmni model trained with SFT followed by RL achieves 38.02% mIoU, improving temporal evidence grounding by 29.93 percentage points over the base model and surpassing Gemini-2.5-Pro and Gemini-3.5-Flash by 13.41 and 5.27 percentage points, respectively. Extensive evaluations on external benchmarks demonstrate temporal grounding transfer and gains in answer accuracy. PunctumOmni-Bench remains challenging, with the best evaluated model achieving only 38.02% mIoU.</p></div>
+    </section>
+
+    <div class="stats-band"><div class="page-width stats-grid">
+      <div><strong>27,672</strong><span>training QA pairs</span></div>
+      <div><strong>784</strong><span>human-reviewed benchmark questions</span></div>
+      <div><strong>3</strong><span>question-modality groups</span></div>
+      <div><strong>5</strong><span>question types</span></div>
+    </div></div>
+
+    <section class="section page-width" id="dataset" aria-labelledby="dataset-title">
+      <div class="section-heading centered-heading"><h2 id="dataset-title">DATASET</h2></div>
+      <p class="under-construction">Under construction.</p>
+    </section>
+
+    <section class="construction section soft-background" aria-labelledby="construction-title"><div class="page-width">
+      <div class="section-heading horizontal"><div><p class="eyebrow">DATA CONSTRUCTION</p><h2 id="construction-title">From audiovisual context<br>to grounded questions.</h2></div><p>QA generation, screening, and refinement use open-weight models, followed by human review of the benchmark.</p></div>
+      <div class="pipeline">
+        <article><span class="pipeline-tag">SOURCE</span><h3>Audiovisual context</h3><p>ChronusAV videos, segment boundaries, and time-aligned descriptions provide the temporal references.</p><span class="pipeline-model">ChronusAV</span></article>
+        <article><span class="pipeline-tag">GENERATION</span><h3>Questions & evidence</h3><p>Generate four-option questions, correct answers, evidence intervals, and question-type and modality labels.</p><span class="pipeline-model">Qwen3-235B</span></article>
+        <article><span class="pipeline-tag">REFINEMENT</span><h3>Screen & refine</h3><p>Screen text-only shortcuts and refine annotation quality, temporal boundaries, and distractors.</p><span class="pipeline-model">DeepSeek-V3 & R1</span></article>
+        <article><span class="pipeline-tag">BENCHMARK</span><h3>Human review</h3><p>Review questions, options, answers, evidence, and modality labels for joint answer–evidence evaluation.</p><span class="pipeline-model">PunctumOmni-Bench</span></article>
+      </div>
+      <div class="statistics-figure"><div><h3>A closer look at the dataset</h3><p>Audio, Visual, and Audio-Visual questions span five question types, with evidence distributed throughout the videos.</p><p>Coverage is the fraction of a video occupied by its evidence interval. The normalized midpoint indicates where that interval lies within the video.</p></div><button class="figure-button" data-zoom="assets/images/statistics.png" data-caption="PunctumOmni modality composition, evidence coverage, question types, and temporal evidence positions." aria-label="Enlarge dataset statistics"><img src="assets/images/statistics.png" alt="Dataset statistics showing modality distribution, evidence coverage against duration, question types per modality, and normalized evidence midpoint positions" loading="lazy"><span>Click to enlarge</span></button></div>
+    </div></section>
+
+    <section class="section page-width" id="models" aria-labelledby="models-title">
+      <div class="section-heading horizontal"><div><p class="eyebrow">PUNCTUMOMNI MODELS</p><h2 id="models-title">Evidence supervision.<br>Across model families.</h2></div><p>SFT adapts three omni-MLLM families. Qwen2.5-Omni is further trained with GRPO, directly from the base model or following SFT.</p></div>
+      <div class="model-list">
+        <article><div><span class="model-size">7B</span><h3>Punctum2.5-Omni</h3><p>Qwen2.5-Omni</p></div><div class="model-variants"><span>SFT</span><span>RL</span><span>SFT+RL</span></div><a href="https://huggingface.co/abdurad/PunctumOmni" class="text-link">View models</a></article>
+        <article><div><span class="model-size">30B-A3B</span><h3>Punctum3-Omni</h3><p>Qwen3-Omni</p></div><div class="model-variants"><span>SFT</span></div><a href="https://huggingface.co/abdurad/PunctumOmni" class="text-link">View models</a></article>
+        <article><div><span class="model-size">9B</span><h3>Punctum-MiniCPM</h3><p>MiniCPM-o-4.5</p></div><div class="model-variants"><span>SFT</span></div><a href="https://huggingface.co/abdurad/PunctumOmni" class="text-link">View models</a></article>
+      </div>
+    </section>
+
+    <section class="section results-section soft-background" id="results" aria-labelledby="results-title"><div class="page-width">
+      <div class="section-heading horizontal"><div><p class="eyebrow">BENCHMARK RESULTS</p><h2 id="results-title">Correct answers.<br><span class="accent">Stronger evidence.</span></h2></div><p>PunctumOmni-Bench measures answer accuracy, temporal evidence overlap (mIoU), and Joint@0.5: a correct answer with evidence IoU ≥ 0.5.</p></div>
+      <div class="result-highlights"><div><span>Qwen2.5-Omni → SFT+RL</span><strong>8.08 <span>→</span> 38.02<span class="unit">%</span></strong><p>Temporal grounding · mIoU</p></div><div><span>Qwen3-Omni → SFT</span><strong>57.78 <span>→</span> 74.36<span class="unit">%</span></strong><p>Answer accuracy</p></div><div><span>Best evaluated joint score</span><strong>27.81<span class="unit">%</span></strong><p>Joint@0.5 · Punctum3-Omni-SFT</p></div></div>
+      <div class="table-toolbar"><h3>PunctumOmni models & their bases</h3><label for="family-filter">Model family <select id="family-filter"><option value="all">All families</option><option value="qwen25">Qwen2.5-Omni</option><option value="qwen3">Qwen3-Omni</option><option value="minicpm">MiniCPM-o-4.5</option></select></label></div>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Model performance table"><table><caption class="sr-only">Selected model comparisons on PunctumOmni-Bench. All scores are percentages.</caption><thead><tr><th scope="col">Model</th><th scope="col">Size</th><th scope="col">Accuracy</th><th scope="col">mIoU</th><th scope="col">Joint@0.5</th></tr></thead><tbody id="results-body"></tbody></table></div>
+      <p class="table-note"><span class="legend-swatch"></span> PunctumOmni models. All scores are percentages and reproduce the reported paper values. This table shows our model families and their corresponding bases.</p>
+      <p class="result-conclusion">Answering correctly and providing accurate supporting evidence remain distinct challenges. Even the best evaluated model reaches only 27.81% Joint@0.5.</p>
+    </div></section>
+
+    <section class="section page-width qualitative" aria-labelledby="qualitative-title">
+      <div class="section-heading horizontal"><div><p class="eyebrow">A CLOSER LOOK</p><h2 id="qualitative-title">How training changes<br>the supporting evidence.</h2></div><p>In this Audio-Visual Contextual-Understanding example, SFT corrects the answer while improving evidence overlap. RL following SFT further refines the interval.</p></div>
+      <button class="figure-button qualitative-figure" data-zoom="assets/images/qualitative.png" data-caption="Qualitative comparison of the base, SFT, direct RL, and SFT+RL models on an audiovisual contextual-understanding question." aria-label="Enlarge qualitative comparison"><img src="assets/images/qualitative.png" alt="Video frame strip and audio evidence with model answers: base IoU 13.95%, SFT 73.33%, direct RL 71.67%, and SFT+RL 95.56%" loading="lazy"><span>Click to enlarge</span></button>
+      <p class="figure-caption">Better evidence overlap alone does not ensure a correct answer: direct RL improves the interval but retains the incorrect choice in this example.</p>
+    </section>
+
+    <section class="section get-started" id="resources" aria-labelledby="resources-title"><div class="page-width">
+      <div class="section-heading"><p class="eyebrow">GET STARTED</p><h2 id="resources-title">Build on PunctumOmni.</h2><p>Explore the annotations, model weights, and evaluation code.</p></div>
+      <div class="download-grid">
+        <a href="https://huggingface.co/datasets/abdurad/PunctumOmni"><span class="download-icon" aria-hidden="true">▦</span><h3>Dataset & benchmark</h3><p>Benchmark annotations on Hugging Face. Training annotations and benchmark videos are coming soon.</p><span class="download-source">Hugging Face Dataset</span></a>
+        <a href="https://huggingface.co/abdurad/PunctumOmni"><span class="download-icon" aria-hidden="true">◇</span><h3>Model weights</h3><p>Explore PunctumOmni model releases and model information.</p><span class="download-source">Hugging Face Models</span></a>
+        <a href="https://github.com/abdurad/PunctumOmni/tree/main/evaluation"><span class="download-icon code-icon" aria-hidden="true">&lt;/&gt;</span><h3>Run evaluation</h3><p>Evaluate on PunctumOmni-Bench and external benchmarks with a local checkpoint or Hugging Face model.</p><span class="download-source">GitHub Repository</span></a>
+      </div>
+    </div></section>
+
+    <section class="section page-width citation-section" id="citation"><div class="section-heading"><p class="eyebrow">CITATION</p><h2>Cite PunctumOmni.</h2><p>The paper link and BibTeX citation will be added with the preprint release.</p></div></section>
+  </main>
+  <footer><div class="page-width footer-content"><div><a class="brand" href="#home"><img class="brand-logo" src="assets/images/punctumomni-wordmark.png" alt="PunctumOmni"></a><p>Grounding answers in audiovisual evidence.</p></div><div><a href="https://github.com/abdurad/PunctumOmni#acknowledgements">Acknowledgements</a><a href="https://github.com/abdurad/PunctumOmni#license">Licenses & attribution</a><a href="https://github.com/abdurad/PunctumOmni">GitHub</a></div></div></footer>
+  <dialog id="figure-dialog" aria-labelledby="figure-dialog-caption"><button id="close-figure" type="button" aria-label="Close enlarged figure">Close ×</button><img id="figure-dialog-image" alt=""><p id="figure-dialog-caption"></p></dialog>
+</body>
+</html>
