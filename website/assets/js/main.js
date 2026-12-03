@@ -90,6 +90,35 @@
     menuButton.setAttribute('aria-expanded', 'false');
   }));
 
+  const copyCitation = document.querySelector('#copy-citation');
+  copyCitation.addEventListener('click', async () => {
+    const citation = document.querySelector('#bibtex-citation').textContent;
+    const status = document.querySelector('#copy-citation-status');
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(citation);
+      } else {
+        const field = document.createElement('textarea');
+        field.value = citation;
+        field.setAttribute('readonly', '');
+        field.style.cssText = 'position:fixed;left:-9999px;top:0';
+        document.body.append(field);
+        field.select();
+        let copied;
+        try {
+          copied = document.execCommand('copy');
+        } finally {
+          field.remove();
+          copyCitation.focus();
+        }
+        if (!copied) throw new Error('Clipboard unavailable');
+      }
+      status.textContent = 'Citation copied!';
+    } catch {
+      status.textContent = 'Unable to copy automatically. Select and copy the citation above.';
+    }
+  });
+
   const dialog = document.querySelector('#figure-dialog');
   document.querySelectorAll('[data-zoom]').forEach(button => button.addEventListener('click', () => {
     const image = document.querySelector('#figure-dialog-image');

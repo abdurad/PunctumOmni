@@ -35,7 +35,7 @@
         <a href="https://scholar.google.com/citations?user=qQP6WXIAAAAJ&amp;hl=en">Jorma Laaksonen</a>
       </div>
       <div class="resource-links" aria-label="Project resources">
-        <button class="resource pending" disabled title="Paper link will be added when available"><span aria-hidden="true">▤</span> Paper <small>soon</small></button>
+        <button class="resource pending" hidden disabled title="Conference paper link will be added after acceptance"><span aria-hidden="true">▤</span> Paper <small>soon</small></button>
         <button class="resource pending" disabled title="arXiv link will be added when available">arXiv <small>soon</small></button>
         <a class="resource primary" href="https://huggingface.co/datasets/abdurad/PunctumOmni"><span aria-hidden="true">▦</span> Dataset</a>
         <a class="resource" href="https://huggingface.co/abdurad/PunctumOmni"><span aria-hidden="true">◇</span> Models</a>
@@ -105,7 +105,20 @@
       </div>
     </div></section>
 
-    <section class="section page-width citation-section" id="citation"><div class="section-heading"><p class="eyebrow">CITATION</p><h2>Cite PunctumOmni.</h2><p>The paper link and BibTeX citation will be added with the preprint release.</p></div></section>
+    <section class="section page-width citation-section" id="citation">
+      <div class="section-heading"><p class="eyebrow">CITATION</p><h2>Cite PunctumOmni.</h2></div>
+      <div class="citation-box">
+        <button id="copy-citation" class="copy-citation" type="button" aria-label="Copy BibTeX citation" title="Copy BibTeX">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>
+        </button>
+        <pre><code id="bibtex-citation">@misc{radman2026punctumomni,
+  title={PunctumOmni: An Evidence-Centric Audiovisual Question Answering Dataset for Temporally Grounded Omni-MLLMs},
+  author={Radman, Abduljalil and Aulakh, Iram Fatima and Riahi, Ines and Guo, Zixin and Laaksonen, Jorma},
+  year={2026}
+}</code></pre>
+      </div>
+      <p id="copy-citation-status" class="copy-citation-status" role="status" aria-live="polite"></p>
+    </section>
   </main>
   <footer><div class="page-width footer-content"><div><a class="brand" href="#home"><img class="brand-logo" src="assets/images/punctumomni-wordmark.png" alt="PunctumOmni"></a><p>Grounding answers in audiovisual evidence.</p></div><div><a href="https://github.com/abdurad/PunctumOmni#acknowledgements">Acknowledgements</a><a href="https://github.com/abdurad/PunctumOmni#license">Licenses & attribution</a><a href="https://github.com/abdurad/PunctumOmni">GitHub</a></div></div></footer>
   <dialog id="figure-dialog" aria-labelledby="figure-dialog-caption"><button id="close-figure" type="button" aria-label="Close enlarged figure">Close ×</button><img id="figure-dialog-image" alt=""><p id="figure-dialog-caption"></p></dialog>

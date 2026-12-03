@@ -326,3 +326,9 @@ footer { border-top: 1px solid var(--line); padding-block: 30px; }
 .statistics-placeholder { min-height: 220px; }
 .leaderboard-placeholder { min-height: 65px; }
 .qualitative-placeholder { min-height: 200px; }
+
+.citation-box { position: relative; border: 1px solid var(--line); border-radius: 9px; background: var(--soft); }
+.citation-box pre { margin: 0; padding: 24px 60px 24px 24px; overflow-x: auto; font-size: .86rem; line-height: 1.7; }
+.copy-citation { position: absolute; top: 12px; right: 12px; display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 6px; background: white; color: var(--ink); cursor: pointer; }
+.copy-citation:hover { border-color: var(--teal); color: var(--teal); }
+.copy-citation-status { min-height: 1.6em; margin-top: 8px; font-size: .86rem; color: var(--teal); }
