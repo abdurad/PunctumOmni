@@ -16,7 +16,7 @@ Open `http://localhost:8000`. When running on a remote machine, forward port 800
 - `assets/js/data.js`: curated examples and reported result values.
 - `assets/js/main.js`: example tabs, table filtering, mobile navigation, and figure enlargement.
 - `assets/images/`: logo and paper figures.
-- `assets/videos/`: playable paper-teaser video.
+- `assets/videos/`: local video drafts, excluded from Git.
 
 Paper and arXiv links are pending. The results table currently shows PunctumOmni models and their corresponding bases. Citation details and the complete baseline comparison can be added before publication.
 
