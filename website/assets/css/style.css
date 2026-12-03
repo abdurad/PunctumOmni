@@ -429,7 +429,7 @@ footer { border-top: 1px solid var(--line); padding-block: 30px; }
 }
 
 /* Dataset heading and equally weighted construction/statistics/examples subsections. */
-#overview, #dataset, #results { padding-block: 48px; }
+#overview, #dataset, #experiments, #results { padding-block: 48px; }
 #results { background: #fff; }
 #dataset .dataset-heading { margin-bottom: 28px; }
 .dataset-construction-heading { margin: 0; }
@@ -440,14 +440,14 @@ footer { border-top: 1px solid var(--line); padding-block: 30px; }
 #dataset .dataset-examples { margin-top: 55px; }
 #dataset .dataset-examples > .section-heading { margin-bottom: 24px; }
 @media (max-width: 650px) {
-  #overview, #dataset, #results { padding-block: 40px; }
+  #overview, #dataset, #experiments, #results { padding-block: 40px; }
   #dataset .dataset-subheading { font-size: 1.2rem; }
 }
 
-#overview-title, #dataset-title, #results-title { font-size: clamp(2rem, 3.5vw, 2.85rem); line-height: 1.18; font-weight: 650; }
+#overview-title, #dataset-title, #experiments-title, #results-title { font-size: clamp(2rem, 3.5vw, 2.85rem); line-height: 1.18; font-weight: 650; }
 #results > .page-width > .section-heading { margin-bottom: 28px; }
 @media (max-width: 650px) {
-  #overview-title, #dataset-title, #results-title { font-size: 1.95rem; }
+  #overview-title, #dataset-title, #experiments-title, #results-title { font-size: 1.95rem; }
 }
 
 /* Resource buttons use service colors and recognizable icons. */
@@ -469,3 +469,10 @@ footer { border-top: 1px solid var(--line); padding-block: 30px; }
 @media (max-width: 650px) {
   #main-nav a { padding: 9px 15px; }
 }
+
+.experimental-results { background: white; }
+.results-tabs { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
+.results-tabs button { border-color: var(--line); }
+.results-tabs button[aria-selected="true"] { background: var(--teal); border-color: var(--teal); color: white; }
+.results-placeholder { min-height: 160px; display: grid; place-items: center; color: var(--muted); }
+#results { border-top: 1px solid var(--line); }

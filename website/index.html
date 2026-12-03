@@ -7,9 +7,9 @@
   <meta name="theme-color" content="#162d43">
   <title>PunctumOmni — Grounding answers in audiovisual evidence</title>
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/css/style.css?v=3d5ebda8397c">
+  <link rel="stylesheet" href="assets/css/style.css?v=031f476dffe8">
   <script defer src="assets/js/data.js?v=04ec97983f29"></script>
-  <script defer src="assets/js/main.js?v=c6b7b44cce1b"></script>
+  <script defer src="assets/js/main.js?v=779eef95447d"></script>
 </head>
 <body>
   <a class="skip-link" href="#overview">Skip to content</a>
@@ -18,7 +18,7 @@
       <a class="brand" href="#home" aria-label="PunctumOmni home"><img class="brand-logo" src="assets/images/punctumomni-wordmark.png" alt="PunctumOmni"></a>
       <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav" type="button">Menu <span aria-hidden="true">☰</span></button>
       <nav id="main-nav" aria-label="Main navigation">
-        <a href="#overview">Overview</a><a href="#dataset">Dataset</a><a href="#models" hidden>Models</a><a href="#results">Leaderboard</a>
+        <a href="#overview">Overview</a><a href="#dataset">Dataset</a><a href="#models" hidden>Models</a><a href="#experiments">Results</a><a href="#results">Leaderboard</a>
       </nav>
     </div>
   </header>
@@ -210,6 +210,18 @@
         <article><div><span class="model-size">9B</span><h3>Punctum-MiniCPM</h3><p>MiniCPM-o-4.5</p></div><div class="model-variants"><span>SFT</span></div><a href="https://huggingface.co/abdurad/PunctumOmni" class="text-link">View models</a></article>
       </div>
     </section>
+
+    <section class="section experimental-results" id="experiments" aria-labelledby="experiments-title"><div class="page-width">
+      <div class="section-heading centered-heading"><h2 id="experiments-title">Experimental Results</h2></div>
+      <div class="tabs results-tabs" role="tablist" aria-label="Experimental results">
+        <button type="button" role="tab" id="results-tab-bench" aria-selected="true" aria-controls="results-panel-bench">PunctumOmni-Bench</button>
+        <button type="button" role="tab" id="results-tab-grounding" aria-selected="false" aria-controls="results-panel-grounding" tabindex="-1">Grounding Transfer</button>
+        <button type="button" role="tab" id="results-tab-qa" aria-selected="false" aria-controls="results-panel-qa" tabindex="-1">Answer Accuracy</button>
+      </div>
+      <div class="results-placeholder" id="results-panel-bench" role="tabpanel" aria-labelledby="results-tab-bench" tabindex="0"><p>Results coming soon.</p></div>
+      <div class="results-placeholder" id="results-panel-grounding" role="tabpanel" aria-labelledby="results-tab-grounding" tabindex="0" hidden><p>Results coming soon.</p></div>
+      <div class="results-placeholder" id="results-panel-qa" role="tabpanel" aria-labelledby="results-tab-qa" tabindex="0" hidden><p>Results coming soon.</p></div>
+    </div></section>
 
     <section class="section results-section" id="results" aria-labelledby="results-title"><div class="page-width">
       <div class="section-heading centered-heading"><h2 id="results-title">PunctumOmni-Bench Leaderboard</h2><p class="under-construction">More details coming soon.</p></div>

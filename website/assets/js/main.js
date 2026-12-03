@@ -170,6 +170,19 @@
   showResults();
 
   const menuButton = document.querySelector('.menu-toggle');
+  const resultTabs = document.querySelector('.results-tabs');
+  resultTabs.querySelectorAll('[role="tab"]').forEach(tab => {
+    tab.addEventListener('click', () => {
+      resultTabs.querySelectorAll('[role="tab"]').forEach(candidate => {
+        const selected = candidate === tab;
+        candidate.setAttribute('aria-selected', String(selected));
+        candidate.tabIndex = selected ? 0 : -1;
+        document.getElementById(candidate.getAttribute('aria-controls')).hidden = !selected;
+      });
+    });
+  });
+  bindTabKeys(resultTabs);
+
   const navigation = document.querySelector('#main-nav');
 
   const sectionLinks = [...navigation.querySelectorAll('a[href^="#"]:not([hidden])')];
