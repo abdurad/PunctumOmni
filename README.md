@@ -23,45 +23,54 @@
 
 This is the official repository for the paper **"PunctumOmni: An Evidence-Centric Audiovisual Question Answering Dataset for Temporally Grounded Omni-MLLMs"**.
 
+## News
+
+- **2026.12.03:** Evaluation code for PunctumOmni-Bench and external benchmarks, together with external baseline model guides, is available in this repository.
+
 ## Overview
 
 **PunctumOmni** provides supervision for training omni-modal large language models (omni-MLLMs) to identify supporting temporal evidence and predict answers to audiovisual questions. It includes a training dataset and **PunctumOmni-Bench**, a human-reviewed benchmark that jointly evaluates answer correctness and supporting temporal evidence.
 
-Our PunctumOmni models are developed through supervised fine-tuning (SFT) of Qwen2.5-Omni, Qwen3-Omni, and MiniCPM-o-4.5, and reinforcement learning (RL) of Qwen2.5-Omni.
+PunctumOmni models are developed through supervised fine-tuning (SFT) of Qwen2.5-Omni, Qwen3-Omni, and MiniCPM-o-4.5, and reinforcement learning (RL) of Qwen2.5-Omni, using the training set of PunctumOmni.
 
-## Release status
+## Quick Navigation
 
-- [x] PunctumOmni-Bench annotations and dataset card.
-- [x] Evaluation code for PunctumOmni-Bench and external benchmarks.
-- [x] External baseline evaluation wrappers and guides.
-- [x] Qwen2.5-based SFT, RL, and SFT+RL weights uploaded to Hugging Face.
-- [ ] Remaining model releases.
-- [ ] Training annotations and benchmark video download.
-- [ ] SFT and RL training code.
-- [ ] Data-construction pipeline code.
-- [ ] Project page, paper, and leaderboard.
+- **[Installation](#installation)** — environment setup for inference and evaluation.
+- **[Using PunctumOmni Models](#using-punctumomni-models)** — checkpoints and model usage.
+- **[Evaluation on PunctumOmni-Bench](#evaluation-on-punctumomni-bench)** — benchmark setup and evaluation commands.
+- **[Training on PunctumOmni](#training-on-punctumomni)** — SFT and RL training resources (coming soon).
+- **[Data Construction](#data-construction)** — construction pipeline (coming soon).
 
-See the [release checklist](docs/release_status.md) for detailed progress.
+## Installation
 
-## Dataset
+Clone the repository and enter its root directory:
 
-| Split | Videos | Question–answer pairs |
-|---|---:|---:|
-| PunctumOmni training set | 20,767 | 27,672 |
-| PunctumOmni-Bench | 675 | 784 |
-
-Questions cover **Audio**, **Visual**, and **Audio-Visual** evidence requirements and five question types: Temporal-Order, Causal-Reasoning, Relational-Reasoning, Contextual-Understanding, and Event-Recognition. Each question has four answer options and an annotated supporting temporal interval. The benchmark has 196 correct answers for each option letter.
-
-Benchmark annotations are included in [`data/PunctumOmni-Bench/test.json`](data/PunctumOmni-Bench/test.json) and hosted on [Hugging Face](https://huggingface.co/datasets/abdurad/PunctumOmni). Each annotation contains:
-
-```text
-Video_id, Duration, Timestamp, Category, Type,
-Modality, Question, Choice, Answer, Q_id
+```bash
+git clone https://github.com/abdurad/PunctumOmni.git
+cd PunctumOmni
 ```
 
-**Training annotations and benchmark videos: Coming soon.** Source videos can currently be obtained from [ChronusAV](https://huggingface.co/datasets/mxxxxxxxxxxxxxxxxx/ChronusAV/tree/main/raw_videos). See the [benchmark setup guide](docs/benchmarks/punctumomni.md) for video placement.
+Use Python 3.11 in a separate environment. For Qwen2.5-Omni and Qwen3-Omni:
 
-## Models
+```bash
+conda create -n punctumomni python=3.11 -y
+conda activate punctumomni
+python -m pip install -r evaluation/requirements-qwen.txt
+```
+
+For MiniCPM-o-4.5, use a separate environment:
+
+```bash
+conda create -n punctumomni-minicpm python=3.11 -y
+conda activate punctumomni-minicpm
+python -m pip install -r evaluation/requirements-minicpm.txt
+```
+
+Install the PyTorch build appropriate for your GPU. Video processing requires `ffmpeg` and `ffprobe` on your PATH. External baseline models use their own environments; follow the [model guides](evaluation/README.md#external-baseline-models).
+
+## Using PunctumOmni Models
+
+The models predict supporting temporal evidence and answers to audiovisual questions. Available checkpoints are hosted in our [Hugging Face model repository](https://huggingface.co/abdurad/PunctumOmni).
 
 | Model | Base model | Training | Weights |
 |---|---|---|---|
@@ -73,15 +82,23 @@ Modality, Question, Choice, Answer, Q_id
 
 The SFT+RL checkpoint is named `Punctum2.5-Omni-SFT-RL` in the Hugging Face repository and evaluation commands.
 
-## Evaluation
+The evaluation code accepts a PunctumOmni model name, a Hugging Face base-model ID, or a local checkpoint path. Model files download automatically when needed:
 
-Run commands from the repository root. Install the requirements for your model family and download the benchmark videos following the [evaluation guide](evaluation/README.md).
+| Model source | Example argument |
+|---|---|
+| PunctumOmni checkpoint | `--model Punctum2.5-Omni-SFT` |
+| Corresponding base model | `--model Qwen/Qwen2.5-Omni-7B` |
+| Local checkpoint | `--model checkpoints/Punctum2.5-Omni-SFT` |
 
-For Qwen2.5-Omni-based models:
+Select `--family qwen25`, `--family qwen3`, or `--family minicpm` for the corresponding model family. A complete evaluation command is provided below.
+
+## Evaluation on PunctumOmni-Bench
+
+Benchmark annotations are included in [`data/PunctumOmni-Bench/test.json`](data/PunctumOmni-Bench/test.json) and available on [Hugging Face](https://huggingface.co/datasets/abdurad/PunctumOmni). Benchmark video download is coming soon; source videos can currently be obtained from [ChronusAV](https://huggingface.co/datasets/mxxxxxxxxxxxxxxxxx/ChronusAV/tree/main/raw_videos).
+
+Follow the [benchmark setup guide](docs/benchmarks/punctumomni.md) and place the videos under `data/PunctumOmni-Bench/videos/`. Run evaluation from the repository root:
 
 ```bash
-python -m pip install -r evaluation/requirements-qwen.txt
-
 python -m evaluation.run \
   --model Punctum2.5-Omni-SFT \
   --family qwen25 \
@@ -91,47 +108,17 @@ python -m evaluation.run \
   --gpus 1
 ```
 
-Model files download automatically from Hugging Face. A local checkpoint path can also be supplied with `--model`. Use `--gpus 8` for eight GPU workers or add `--resume` to continue an interrupted run. Results are saved under `--output-dir`, including `metrics.json` and raw predictions.
+Use `--gpus 8` for eight GPU workers or add `--resume` to continue an interrupted run. Scores and predictions are saved under `--output-dir`, including `metrics.json`.
 
-- **PunctumOmni-Bench:** [data setup and evaluation](docs/benchmarks/punctumomni.md).
-- **External benchmarks:** [benchmark guides](evaluation/README.md#benchmarks).
-- **External baseline models:** [model-specific guides](evaluation/README.md#external-baseline-models).
+For external benchmarks and baseline models, see the [evaluation guide](evaluation/README.md).
 
-## Training
+## Training on PunctumOmni
 
-SFT and RL training scripts, configurations, and instructions are **coming soon** under [`training/`](training/).
+Training annotations, SFT and RL scripts, configurations, and instructions are **coming soon**. Training annotations will be hosted on [Hugging Face](https://huggingface.co/datasets/abdurad/PunctumOmni), with code under [`training/`](training/).
 
-## Data construction
+## Data Construction
 
-PunctumOmni is constructed using open-weight models with audiovisual temporal references from ChronusAV. The construction pipeline includes question–answer generation and automated screening, followed by human review for PunctumOmni-Bench.
-
-Pipeline code and prompts are **coming soon** under [`data_construction/`](data_construction/).
-
-## Results
-
-Performance on **PunctumOmni-Bench**, as reported in the paper. All scores are percentages. Joint@0.5 requires both a correct answer and temporal evidence IoU ≥ 0.5.
-
-| Model | Accuracy ↑ | mIoU ↑ | Joint@0.5 ↑ |
-|---|---:|---:|---:|
-| Gemini-2.5-Pro | 70.79 | 24.61 | 17.09 |
-| Gemini-3.5-Flash | 70.03 | 32.75 | 26.28 |
-| Time-R1 (7B) | 43.24 | 18.26 | — |
-| VideoChat-R1 (7B) | 37.37 | 20.35 | 6.63 |
-| TimeLens (7B) | — | 17.88 | — |
-| ChronusOmni | 53.83 | 16.69 | — |
-| OmniAgent | 53.19 | 13.71 | — |
-| OmniVideo | 60.20 | — | — |
-| Qwen2.5-Omni | 48.09 | 8.08 | 2.93 |
-| MiniCPM-o-4.5 | 63.52 | 5.25 | 1.53 |
-| Uni-MoE-2.0-Omni | 52.04 | 13.45 | 6.76 |
-| Qwen3-Omni | 57.78 | 8.66 | 3.32 |
-| **Punctum2.5-Omni-SFT** | 67.35 | 35.48 | 25.13 |
-| **Punctum-MiniCPM-SFT** | 71.30 | 17.05 | 10.33 |
-| **Punctum3-Omni-SFT** | **74.36** | 33.17 | **27.81** |
-| **Punctum2.5-Omni-RL** | 54.46 | 31.71 | 17.22 |
-| **Punctum2.5-Omni-SFT+RL** | 67.60 | **38.02** | 27.30 |
-
-A dash indicates an unreported metric. Time-R1, ChronusOmni, and OmniAgent use separate answering and grounding evaluations; TimeLens is evaluated for grounding only, and OmniVideo for answer accuracy only.
+Coming soon.
 
 ## Acknowledgements
 
