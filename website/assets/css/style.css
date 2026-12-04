@@ -598,3 +598,9 @@ footer { border-top: 1px solid var(--line); padding-block: 30px; }
 
 .content-rights-notice { margin-top: 18px; font-size: .75rem; line-height: 1.65; color: var(--muted); }
 .content-rights-notice a { text-decoration: underline; text-underline-offset: 2px; }
+
+.visitor-map { width: min(340px, calc(100% - 40px)); margin: 0 auto 30px; text-align: center; }
+.visitor-map-title { margin-bottom: 10px; font-size: .85rem; font-weight: 600; color: var(--ink); }
+.visitor-map-widget { width: 100%; }
+.visitor-map-widget img, .visitor-map-widget iframe, .visitor-map-widget canvas { max-width: 100%; }
+.visitor-map-statistics { display: inline-block; margin-top: 8px; font-size: .72rem; color: var(--muted); }
