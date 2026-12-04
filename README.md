@@ -14,7 +14,7 @@
 
 <p align="center">
   <a href="https://abdurad.github.io/PunctumOmni/"><img src="assets/badges/project-page.svg" alt="Project Page"></a>
-  <img src="assets/badges/arxiv.svg" alt="arXiv">
+  <a href="https://arxiv.org/abs/2612.05855"><img src="assets/badges/arxiv.svg" alt="arXiv"></a>
   <!-- <img src="assets/badges/paper.svg" alt="Paper"> -->
   <a href="https://huggingface.co/datasets/abdurad/PunctumOmni"><img src="assets/badges/dataset.svg" alt="Dataset"></a>
   <a href="https://huggingface.co/abdurad/PunctumOmni"><img src="assets/badges/models.svg" alt="Models"></a>
@@ -169,9 +169,13 @@ The code is licensed under the [PunctumOmni Research License](LICENSE) for nonco
 If you use PunctumOmni in your research, please cite:
 
 ```bibtex
-@misc{radman2026punctumomni,
+@misc{radman2026punctumomnievidencecentricaudiovisualquestion,
   title={PunctumOmni: An Evidence-Centric Audiovisual Question Answering Dataset for Temporally Grounded Omni-MLLMs},
-  author={Radman, Abduljalil and Aulakh, Iram Fatima and Riahi, Ines and Guo, Zixin and Laaksonen, Jorma},
-  year={2026}
+  author={Abduljalil Radman and Iram Fatima Aulakh and Ines Riahi and Zixin Guo and Jorma Laaksonen},
+  year={2026},
+  eprint={2612.05855},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV},
+  url={https://arxiv.org/abs/2612.05855},
 }
 ```

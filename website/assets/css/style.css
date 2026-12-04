@@ -476,3 +476,26 @@ footer { border-top: 1px solid var(--line); padding-block: 30px; }
 .results-tabs button[aria-selected="true"] { background: var(--teal); border-color: var(--teal); color: white; }
 .results-placeholder { min-height: 160px; display: grid; place-items: center; color: var(--muted); }
 #results { border-top: 1px solid var(--line); }
+
+.paper-results-panel { margin-top: 26px; }
+.paper-results-scroll { background: white; border: 1px solid var(--line); border-radius: 8px; }
+.paper-results-table { width: 100%; font-size: .86rem; font-variant-numeric: tabular-nums; }
+.paper-results-table th, .paper-results-table td { white-space: nowrap; padding: 12px 15px; }
+.paper-results-table th:first-child { text-align: left; }
+.paper-results-table td, .paper-results-table thead th:not(:first-child) { text-align: right; }
+.paper-results-table thead small { display: block; font-size: .72rem; color: var(--muted); font-weight: 450; margin-top: 5px; }
+.paper-results-table .ours { background: #edf4fa; }
+.paper-results-table a { color: inherit; }
+.paper-results-table a:hover { color: var(--teal); }
+.paper-results-panel .table-note { font-size: .78rem; line-height: 1.65; margin-top: 14px; }
+#results-panel-qa .paper-results-table { font-size: .79rem; }
+#results-panel-qa .paper-results-table th, #results-panel-qa .paper-results-table td { padding: 11px 13px; }
+
+/* Equal-width score slots keep decimal points aligned within centered columns. */
+.paper-results-table td, .paper-results-table thead th:not(:first-child) { text-align: center; }
+.decimal-score { display: inline-grid; grid-template-columns: 3ch 3ch; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.decimal-integer { text-align: right; }
+.decimal-fraction { text-align: left; }
+#results-panel-qa .paper-results-table th:first-child { position: sticky; left: 0; z-index: 1; background: white; }
+#results-panel-qa .paper-results-table tr.ours th:first-child { background: #edf4fa; }
+#results-panel-qa .paper-results-table thead th:first-child { z-index: 2; background: #f5f8fa; }

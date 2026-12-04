@@ -150,25 +150,6 @@
     renderFilters();
   }
 
-  const resultsBody = document.querySelector('#results-body');
-  function showResults(family = 'all') {
-    const rows = data.results.filter(row => family === 'all' || row.family === family);
-    resultsBody.replaceChildren(...rows.map(row => {
-      const tr = document.createElement('tr');
-      if (row.ours) tr.className = 'ours';
-      [row.model, row.size, row.accuracy.toFixed(2), row.miou.toFixed(2), row.joint.toFixed(2)].forEach((value, index) => {
-        const cell = document.createElement(index === 0 ? 'th' : 'td');
-        if (index === 0) cell.scope = 'row';
-        cell.textContent = value;
-        if ((index === 2 && row.accuracy === 74.36) || (index === 3 && row.miou === 38.02) || (index === 4 && row.joint === 27.81)) cell.className = 'best';
-        tr.append(cell);
-      });
-      return tr;
-    }));
-  }
-  document.querySelector('#family-filter').addEventListener('change', event => showResults(event.target.value));
-  showResults();
-
   const menuButton = document.querySelector('.menu-toggle');
   const resultTabs = document.querySelector('.results-tabs');
   resultTabs.querySelectorAll('[role="tab"]').forEach(tab => {
