@@ -595,3 +595,6 @@ footer { border-top: 1px solid var(--line); padding-block: 30px; }
 
 #type-breakdown-table tr > :nth-child(2), #modality-breakdown-table tr > :nth-child(2) { background: #e5f2eb; border-left: 1px solid #b7d6c6; border-right: 1px solid #b7d6c6; color: #155e4b; }
 #type-breakdown-table thead th:nth-child(2), #modality-breakdown-table thead th:nth-child(2) { background: #d3e9dd; }
+
+.content-rights-notice { margin-top: 18px; font-size: .75rem; line-height: 1.65; color: var(--muted); }
+.content-rights-notice a { text-decoration: underline; text-underline-offset: 2px; }
