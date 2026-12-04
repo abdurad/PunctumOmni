@@ -13,12 +13,12 @@
 </p>
 
 <p align="center">
-  <a href="https://abdurad.github.io/PunctumOmni/"><img src="assets/badges/project-page.svg" alt="Project Page"></a>
+  <a href="https://abdurad.github.io/PunctumOmni/?v=20261204"><img src="assets/badges/project-page.svg" alt="Project Page"></a>
   <a href="https://arxiv.org/abs/2612.05855"><img src="assets/badges/arxiv.svg" alt="arXiv"></a>
   <!-- <img src="assets/badges/paper.svg" alt="Paper"> -->
   <a href="https://huggingface.co/datasets/abdurad/PunctumOmni"><img src="assets/badges/dataset.svg" alt="Dataset"></a>
   <a href="https://huggingface.co/abdurad/PunctumOmni"><img src="assets/badges/models.svg" alt="Models"></a>
-  <a href="https://abdurad.github.io/PunctumOmni/#results"><img src="assets/badges/leaderboard.svg" alt="Leaderboard"></a>
+  <a href="https://abdurad.github.io/PunctumOmni/?v=20261204#results"><img src="assets/badges/leaderboard.svg" alt="Leaderboard"></a>
 </p>
 
 This is the official repository for the paper **"PunctumOmni: An Evidence-Centric Audiovisual Question Answering Dataset for Temporally Grounded Omni-MLLMs"**.
@@ -27,6 +27,7 @@ This is the official repository for the paper **"PunctumOmni: An Evidence-Centri
 
 ## 📰 News
 
+- **2026.12.04:** The [arXiv paper](https://arxiv.org/abs/2612.05855) and [project page](https://abdurad.github.io/PunctumOmni/) are available, including interactive dataset examples, statistics, results, and the [leaderboard](https://abdurad.github.io/PunctumOmni/#results). Leaderboard results can be [submitted for review](https://github.com/abdurad/PunctumOmni/issues/new?template=leaderboard_submission.yml).
 - **2026.12.03:** Evaluation code for PunctumOmni-Bench and external benchmarks, together with external baseline model guides, is available in this repository.
 
 <a id="release-status"></a>
@@ -41,7 +42,9 @@ This is the official repository for the paper **"PunctumOmni: An Evidence-Centri
 - [ ] Training annotations and benchmark video download.
 - [ ] SFT and RL training code.
 - [ ] Data-construction pipeline code.
-- [ ] Project page, paper, and leaderboard.
+- [x] Project page with dataset examples, statistics, and results.
+- [x] arXiv paper and citation.
+- [x] Leaderboard and results submission form.
 
 <a id="overview"></a>
 
