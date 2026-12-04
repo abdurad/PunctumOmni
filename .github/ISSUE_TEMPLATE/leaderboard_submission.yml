@@ -1,0 +1,81 @@
+name: Leaderboard submission
+description: Submit model results on PunctumOmni-Bench for review.
+title: "[Leaderboard] Model name"
+body:
+  - type: markdown
+    attributes:
+      value: "Submit results for the full PunctumOmni-Bench. Submissions are reviewed before publication; opening an issue does not add a leaderboard entry."
+  - type: input
+    id: model
+    attributes:
+      label: Model name
+    validations:
+      required: true
+  - type: input
+    id: checkpoint
+    attributes:
+      label: Model or checkpoint link
+      description: Include the checkpoint revision or model version.
+    validations:
+      required: true
+  - type: input
+    id: size
+    attributes:
+      label: Model size
+      placeholder: "7B, 30B-A3B, or undisclosed"
+    validations:
+      required: true
+  - type: dropdown
+    id: model_type
+    attributes:
+      label: Model type
+      options:
+        - Open weights
+        - Proprietary
+    validations:
+      required: true
+  - type: dropdown
+    id: input
+    attributes:
+      label: Input modality
+      options:
+        - Audio+Video
+        - Video
+        - Audio
+    validations:
+      required: true
+  - type: input
+    id: miou
+    attributes:
+      label: mIoU (%)
+    validations:
+      required: true
+  - type: input
+    id: joint
+    attributes:
+      label: Joint@0.5 (%)
+      description: Enter unavailable if answering and grounding were evaluated separately.
+    validations:
+      required: true
+  - type: textarea
+    id: evaluation
+    attributes:
+      label: Evaluation command and code version
+      description: Include the prompt, generation settings, and any changes to the evaluation code.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: artifacts
+    attributes:
+      label: Predictions and metrics.json
+      description: Link or attach saved predictions and metrics.json so the scores can be checked.
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: Confirmation
+      options:
+        - label: These results cover all 784 benchmark questions; any inference failures or protocol differences are disclosed above.
+          required: true

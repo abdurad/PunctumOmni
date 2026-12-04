@@ -150,6 +150,182 @@
     renderFilters();
   }
 
+  const benchmarkTabs = document.querySelector('.benchmark-breakdown-tabs');
+  const breakdownMetric = document.querySelector('#breakdown-metric');
+  const overallModels = [...document.querySelectorAll('#bench-panel-overall tbody tr')].map(row => ({
+    model: row.querySelector('th').textContent.trim(),
+    url: row.querySelector('th a')?.href,
+    ours: row.classList.contains('ours'),
+  }));
+  function renderBreakdowns() {
+    const metric = breakdownMetric.value;
+    for (const mode of ['type', 'modality']) {
+      const labels = mode === 'type' ? data.breakdowns.types : data.breakdowns.modalities;
+      const table = document.querySelector(`#${mode}-breakdown-table`);
+      const header = document.createElement('tr');
+      ['Model', 'Overall', ...labels].forEach(label => {
+        const cell = document.createElement('th');
+        cell.scope = 'col';
+        cell.textContent = label;
+        header.append(cell);
+      });
+      table.tHead.replaceChildren(header);
+      const scores = overallModels.map(row => {
+        const overall = data.leaderboard.find(model => model.model === row.model);
+        return [overall ? overall[metric === 'mIoU' ? 'miou' : 'joint'] : null,
+          ...(data.breakdowns.models[row.model]?.[mode][metric] || labels.map(() => null))];
+      });
+      const maxima = [0, ...labels.map(() => 0)].map((_, index) => Math.max(...scores.map(values => values[index] ?? -Infinity)));
+      table.tBodies[0].replaceChildren(...overallModels.map((row, rowIndex) => {
+        const tr = document.createElement('tr');
+        if (row.ours) tr.className = 'ours';
+        const name = document.createElement('th');
+        name.scope = 'row';
+        const link = document.createElement(row.url ? 'a' : 'span');
+        if (row.url) link.href = row.url;
+        link.textContent = row.model;
+        name.append(link);
+        tr.append(name);
+        scores[rowIndex].forEach((value, index) => {
+          const cell = document.createElement('td');
+          if (value === null) cell.textContent = '—';
+          else {
+            const score = document.createElement('span');
+            score.className = 'decimal-score' + (value.toFixed(2) === maxima[index].toFixed(2) ? ' best' : '');
+            const [integer, fraction] = value.toFixed(2).split('.');
+            const left = document.createElement('span');
+            left.className = 'decimal-integer';
+            left.textContent = integer;
+            const right = document.createElement('span');
+            right.className = 'decimal-fraction';
+            right.textContent = '.' + fraction;
+            score.append(left, right);
+            cell.append(score);
+          }
+          tr.append(cell);
+        });
+        return scores[rowIndex].every(value => value === null) ? null : tr;
+      }).filter(Boolean));
+    }
+  }
+  benchmarkTabs.querySelectorAll('[role="tab"]').forEach(tab => tab.addEventListener('click', () => {
+    benchmarkTabs.querySelectorAll('[role="tab"]').forEach(candidate => {
+      const selected = candidate === tab;
+      candidate.setAttribute('aria-selected', String(selected));
+      candidate.tabIndex = selected ? 0 : -1;
+      document.getElementById(candidate.getAttribute('aria-controls')).hidden = !selected;
+    });
+    const overall = tab.id === 'bench-tab-overall';
+    document.querySelector('.breakdown-metric-control').hidden = overall;
+    document.querySelector('#breakdown-note').hidden = overall;
+  }));
+  bindTabKeys(benchmarkTabs);
+  breakdownMetric.addEventListener('change', renderBreakdowns);
+  renderBreakdowns();
+
+  const leaderboardBody = document.querySelector('#leaderboard-body');
+  const leaderboardType = document.querySelector('#leaderboard-type');
+  const leaderboardInput = document.querySelector('#leaderboard-input');
+  let leaderboardMetric = 'joint';
+  let leaderboardDescending = true;
+  function renderLeaderboard() {
+    const rows = data.leaderboard.filter(row =>
+      (leaderboardType.value === 'all' || row.type === leaderboardType.value) &&
+      (leaderboardInput.value === 'all' || row.input === leaderboardInput.value));
+    const ranked = rows.filter(row => row[leaderboardMetric] !== null)
+      .sort((a, b) => b[leaderboardMetric] - a[leaderboardMetric] || a.model.localeCompare(b.model));
+    const chartRows = ranked.slice(0, 10);
+    document.querySelector('#leaderboard-chart-title').textContent = `Top ${chartRows.length} · ${leaderboardMetric === 'joint' ? 'Joint@0.5' : 'mIoU'}`;
+    const chart = document.querySelector('#leaderboard-chart-bars');
+    const chartMaximum = Math.max(1, ...chartRows.map(row => row[leaderboardMetric]));
+    chart.replaceChildren(...chartRows.map(row => {
+      const item = document.createElement('div');
+      item.className = 'leaderboard-chart-row ' + (row.type === 'Proprietary' ? 'proprietary' : 'open-weights');
+      item.setAttribute('role', 'listitem');
+      const label = document.createElement('span');
+      label.className = 'leaderboard-chart-label';
+      label.textContent = row.model;
+      const track = document.createElement('div');
+      track.className = 'leaderboard-chart-track';
+      track.setAttribute('aria-hidden', 'true');
+      const bar = document.createElement('div');
+      bar.className = 'leaderboard-chart-bar';
+      const height = `${100 * row[leaderboardMetric] / chartMaximum}%`;
+      bar.style.height = height;
+      track.style.setProperty('--bar-height', height);
+      track.append(bar);
+      const score = document.createElement('span');
+      score.className = 'leaderboard-chart-score';
+      score.textContent = row[leaderboardMetric].toFixed(2) + '%';
+      track.append(score);
+      item.append(track, label);
+      return item;
+    }));
+    chart.hidden = !chartRows.length;
+    if (!chartRows.length) document.querySelector('#leaderboard-chart-title').textContent = 'No ranked models match these filters';
+    const ranks = new Map();
+    ranked.forEach((row, index) => {
+      ranks.set(row.model, index && row[leaderboardMetric] === ranked[index - 1][leaderboardMetric]
+        ? ranks.get(ranked[index - 1].model) : index + 1);
+    });
+    if (!leaderboardDescending) ranked.reverse();
+    const ordered = [...ranked, ...rows.filter(row => row[leaderboardMetric] === null).sort((a, b) => a.model.localeCompare(b.model))];
+    leaderboardBody.replaceChildren(...ordered.map(row => {
+      const tr = document.createElement('tr');
+      const rank = document.createElement('td');
+      rank.textContent = ranks.get(row.model) || '—';
+      tr.append(rank);
+      const model = document.createElement('th');
+      model.scope = 'row';
+      const link = document.createElement('a');
+      link.href = row.url;
+      link.textContent = row.model;
+      model.append(link);
+      tr.append(model);
+      [row.size, row.input, row.miou, row.joint].forEach((value, index) => {
+        const cell = document.createElement('td');
+        if (index >= 2 && value !== null) {
+          const [integer, fraction] = value.toFixed(2).split('.');
+          const score = document.createElement('span');
+          score.className = 'decimal-score';
+          const left = document.createElement('span');
+          left.className = 'decimal-integer';
+          left.textContent = integer;
+          const right = document.createElement('span');
+          right.className = 'decimal-fraction';
+          right.textContent = '.' + fraction;
+          score.append(left, right);
+          cell.append(score);
+        } else cell.textContent = value === null ? '—' : value;
+        tr.append(cell);
+      });
+      return tr;
+    }));
+    if (!rows.length) {
+      const row = document.createElement('tr');
+      const cell = document.createElement('td');
+      cell.colSpan = 6;
+      cell.textContent = 'No models match these filters.';
+      row.append(cell);
+      leaderboardBody.append(row);
+    }
+    document.querySelector('#leaderboard-status').textContent = `${rows.length} models · Ranked by ${leaderboardMetric === 'joint' ? 'Joint@0.5' : 'mIoU'} (${leaderboardDescending ? 'highest first' : 'lowest first'})`;
+    document.querySelectorAll('[data-leaderboard-sort]').forEach(header => {
+      const active = header.dataset.leaderboardSort === leaderboardMetric;
+      header.setAttribute('aria-sort', active ? (leaderboardDescending ? 'descending' : 'ascending') : 'none');
+      header.querySelector('span').textContent = active ? (leaderboardDescending ? '↓' : '↑') : '↕';
+    });
+  }
+  leaderboardType.addEventListener('change', renderLeaderboard);
+  leaderboardInput.addEventListener('change', renderLeaderboard);
+  document.querySelectorAll('[data-leaderboard-sort] button').forEach(button => button.addEventListener('click', () => {
+    const metric = button.parentElement.dataset.leaderboardSort;
+    leaderboardDescending = metric === leaderboardMetric ? !leaderboardDescending : true;
+    leaderboardMetric = metric;
+    renderLeaderboard();
+  }));
+  renderLeaderboard();
+
   const menuButton = document.querySelector('.menu-toggle');
   const resultTabs = document.querySelector('.results-tabs');
   resultTabs.querySelectorAll('[role="tab"]').forEach(tab => {
