@@ -35,6 +35,12 @@ This is the official repository for the paper **"PunctumOmni: An Evidence-Centri
 
 ## ✅ Release status
 
+- [ ] Remaining model releases.
+- [ ] Qwen3-Omni and MiniCPM-o-4.5 SFT configurations and launch instructions.
+- [ ] Training annotations and benchmark video download.
+- [ ] Data-construction pipeline code.
+
+<!-- Completed releases
 - [x] PunctumOmni-Bench annotations and dataset card.
 - [x] Evaluation code for PunctumOmni-Bench and external benchmarks.
 - [x] External baseline evaluation wrappers and guides.
@@ -44,10 +50,7 @@ This is the official repository for the paper **"PunctumOmni: An Evidence-Centri
 - [x] Project page with dataset examples, statistics, and results.
 - [x] arXiv paper and citation.
 - [x] Leaderboard and results submission form.
-
-- [ ] Remaining model releases.
-- [ ] Training annotations and benchmark video download.
-- [ ] Data-construction pipeline code.
+-->
 
 <a id="overview"></a>
 
