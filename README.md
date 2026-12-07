@@ -27,6 +27,7 @@ This is the official repository for the paper **"PunctumOmni: An Evidence-Centri
 
 ## 📰 News
 
+- **2026.12.07:** Qwen2.5-Omni [SFT](training/sft/README.md) and [GRPO training code](training/rl/README.md), configurations, and launch instructions are now available.
 - **2026.12.04:** The [arXiv paper](https://arxiv.org/abs/2612.05855) and [project page](https://abdurad.github.io/PunctumOmni/) are available, including interactive dataset examples, statistics, results, and the [leaderboard](https://abdurad.github.io/PunctumOmni/#results). Leaderboard results can be [submitted for review](https://github.com/abdurad/PunctumOmni/issues/new?template=leaderboard_submission.yml).
 - **2026.12.03:** Evaluation code for PunctumOmni-Bench and external benchmarks, together with external baseline model guides, is available in this repository.
 
@@ -38,13 +39,15 @@ This is the official repository for the paper **"PunctumOmni: An Evidence-Centri
 - [x] Evaluation code for PunctumOmni-Bench and external benchmarks.
 - [x] External baseline evaluation wrappers and guides.
 - [x] Qwen2.5-based SFT, RL, and SFT+RL weights uploaded to Hugging Face.
-- [ ] Remaining model releases.
-- [ ] Training annotations and benchmark video download.
-- [ ] SFT and RL training code.
-- [ ] Data-construction pipeline code.
+- [x] RL training code and configurations.
+- [x] Qwen2.5-Omni SFT configuration and launch instructions.
 - [x] Project page with dataset examples, statistics, and results.
 - [x] arXiv paper and citation.
 - [x] Leaderboard and results submission form.
+
+- [ ] Remaining model releases.
+- [ ] Training annotations and benchmark video download.
+- [ ] Data-construction pipeline code.
 
 <a id="overview"></a>
 
@@ -61,7 +64,7 @@ PunctumOmni models are developed through supervised fine-tuning (SFT) of Qwen2.5
 - **[Installation](#installation)** — environment setup for inference and evaluation.
 - **[PunctumOmni Models](#punctumomni-models)** — checkpoints and model usage.
 - **[Evaluation on PunctumOmni-Bench](#evaluation-on-punctumomni-bench)** — benchmark setup and evaluation commands.
-- **[Training on PunctumOmni](#training-on-punctumomni)** — SFT and RL training resources (coming soon).
+- **[Training on PunctumOmni](#training-on-punctumomni)** — SFT and RL training guides and configurations.
 - **[Data Construction](#data-construction)** — construction pipeline (coming soon).
 
 <a id="installation"></a>
@@ -145,7 +148,9 @@ For external benchmarks and baseline models, see the [evaluation guide](evaluati
 
 ## 🏋️ Training on PunctumOmni
 
-Training annotations, SFT and RL scripts, configurations, and instructions are **coming soon**. Training annotations will be hosted on [Hugging Face](https://huggingface.co/datasets/abdurad/PunctumOmni), with code under [`training/`](training/).
+For Qwen2.5-Omni, see the [SFT guide](training/sft/README.md) for LLaMA-Factory setup and the [RL guide](training/rl/README.md) for direct RL or RL following SFT.
+
+Training annotations are **coming soon** on [Hugging Face](https://huggingface.co/datasets/abdurad/PunctumOmni).
 
 <a id="data-construction"></a>
 

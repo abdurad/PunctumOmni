@@ -1,0 +1,13 @@
+PunctumOmni RL training
+
+The GRPO trainer and audiovisual processing are adapted from VideoAuto-R1:
+https://github.com/IVUL-KAUST/VideoAuto-R1
+
+The shared GRPO implementation includes code originally distributed by the
+Hugging Face team. Original components retain their Apache License 2.0 terms.
+The media utilities originate from the Qwen audiovisual preprocessing utilities
+included in VideoAuto-R1. A copy of the upstream license is retained at
+../../docs/licenses/videoauto_r1/LICENSE (relative to this directory).
+
+Changes include evidence-first dataset and rewards, Qwen2.5-Omni audiovisual
+rollouts, model loading, portable configuration, and distributed launch support.

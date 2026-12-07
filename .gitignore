@@ -41,3 +41,9 @@ __pycache__/
 !/website/assets/videos/examples/review-modality-evidence.mp4
 !/website/assets/videos/examples/causal-evidence.mp4
 !/website/assets/videos/examples/contextual-evidence.mp4
+
+# Local RL tracking and training annotations.
+/wandb/
+/data/PunctumOmni/train.json
+/data/PunctumOmni/train.jsonl
+/data/PunctumOmni/sharegpt_train_stage1.json

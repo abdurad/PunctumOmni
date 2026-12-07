@@ -1,0 +1,56 @@
+model:
+  attention_implementation: flash_attention_2
+
+media:
+  min_pixels: 12544
+  max_pixels: 602112
+  total_pixels: 3211264
+  max_frames: 128
+  fps: 2.0
+
+training:
+  num_train_epochs: 1
+  per_device_train_batch_size: 1
+  gradient_accumulation_steps: 4
+  learning_rate: 1.0e-6
+  lr_scheduler_type: constant_with_warmup
+  warmup_ratio: 0.0
+  weight_decay: 0.01
+  max_grad_norm: 1.0
+  optim: adamw_torch_fused
+  bf16: true
+  gradient_checkpointing: true
+  gradient_checkpointing_kwargs:
+    use_reentrant: false
+  deepspeed: deepspeed_zero3.json
+  max_prompt_length: 24576
+  max_completion_length: 256
+  num_generations: 8
+  steps_per_generation: 4
+  num_iterations: 1
+  beta: 0.01
+  epsilon: 0.2
+  temperature: 1.0
+  top_p: 1.0
+  reward_funcs:
+    - evidence_answer
+    - evidence_tiou
+    - evidence_joint_tiou
+    - evidence_format
+  reward_weights: [1.0, 1.0, 1.0, 1.0]
+  use_vllm: true
+  vllm_mode: colocate
+  vllm_gpu_memory_utilization: 0.4
+  vllm_tensor_parallel_size: 1
+  save_strategy: steps
+  save_steps: 25
+  save_total_limit: 4
+  logging_steps: 10
+  log_on_each_node: false
+  eval_strategy: 'no'
+  remove_unused_columns: false
+  dataset_kwargs:
+    skip_prepare_dataset: true
+  ignore_data_skip: true
+  seed: 42
+  report_to: none

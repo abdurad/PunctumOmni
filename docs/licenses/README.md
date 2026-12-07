@@ -5,6 +5,8 @@ Original license files are retained verbatim. These notices do not replace the t
 | Source | Published scope or declaration | Retained notice / source |
 |---|---|---|
 | OmniVideo-100K | Apache 2.0; source of adapted training/evaluation code | [Original license](omnivideo100k/LICENSE) · [source](https://github.com/MiG-NJU/OmniVideo-100K) |
+| VideoAuto-R1 | Apache 2.0; source of adapted GRPO training code | [Original license](videoauto_r1/LICENSE) · [source](https://github.com/IVUL-KAUST/VideoAuto-R1) |
+| LLaMA-Factory | Apache 2.0; SFT framework and template support | [Original license](llamafactory/LICENSE) · [source](https://github.com/hiyouga/LLaMA-Factory) |
 | NExT-GQA | Upstream repository MIT license | [Original license](nextgqa/LICENSE) · [source](https://github.com/doc-doc/NExT-GQA) |
 | CG-Bench | Dataset card declares MIT, with access conditions | [Dataset card](https://huggingface.co/datasets/CG-Bench/CG-Bench) |
 | EVA-Omni | Repository code: MIT; dataset card does not specify an annotation license | [Original code license](evaomni/UPSTREAM_CODE_LICENSE) · [dataset](https://huggingface.co/datasets/VisionXLab/EvaOmni-Dataset) |
