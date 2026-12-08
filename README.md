@@ -44,7 +44,7 @@ This is the official repository for the paper **"PunctumOmni: An Evidence-Centri
 - [x] MiniCPM-o-4.5 SFT training code.
 - [x] Qwen2.5-based SFT and RL model weights.
 - [x] MiniCPM-o-4.5 model weights.
-- [x] Caption-based data-construction tools.
+- [x] Dataset construction pipeline.
 - [ ] Qwen3-Omni SFT training code and model weights.
 - [ ] Training annotations and benchmark videos.
 
