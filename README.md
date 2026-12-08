@@ -27,6 +27,7 @@ This is the official repository for the paper **"PunctumOmni: An Evidence-Centri
 
 ## 📰 News
 
+- **2026.12.08:** [Data-construction tools](data_construction/README.md) for caption-based QA generation, screening, and refinement with open-weight models are available.
 - **2026.12.08:** MiniCPM-o-4.5 [SFT training code](training/sft/README-minicpm.md), configuration, launch instructions, and [model weights](https://huggingface.co/abdurad/PunctumOmni/tree/main/Punctum-MiniCPM-SFT) are available.
 - **2026.12.07:** Qwen2.5-Omni [SFT](training/sft/README.md) and [GRPO training code](training/rl/README.md), configurations, and launch instructions are now available.
 - **2026.12.04:** The [arXiv paper](https://arxiv.org/abs/2612.05855) and [project page](https://abdurad.github.io/PunctumOmni/) are available, including interactive dataset examples, statistics, results, and the [leaderboard](https://abdurad.github.io/PunctumOmni/#results). Leaderboard results can be [submitted for review](https://github.com/abdurad/PunctumOmni/issues/new?template=leaderboard_submission.yml).
@@ -43,9 +44,9 @@ This is the official repository for the paper **"PunctumOmni: An Evidence-Centri
 - [x] MiniCPM-o-4.5 SFT training code.
 - [x] Qwen2.5-based SFT and RL model weights.
 - [x] MiniCPM-o-4.5 model weights.
+- [x] Caption-based data-construction tools.
 - [ ] Qwen3-Omni SFT training code and model weights.
 - [ ] Training annotations and benchmark videos.
-- [ ] Data-construction pipeline code.
 
 <a id="overview"></a>
 
@@ -63,7 +64,7 @@ PunctumOmni models are developed through supervised fine-tuning (SFT) of Qwen2.5
 - **[PunctumOmni Models](#punctumomni-models)** — checkpoints and model usage.
 - **[Evaluation on PunctumOmni-Bench](#evaluation-on-punctumomni-bench)** — benchmark setup and evaluation commands.
 - **[Training on PunctumOmni](#training-on-punctumomni)** — SFT and RL training guides and configurations.
-- **[Data Construction](#data-construction)** — construction pipeline (coming soon).
+- **[Data Construction](#data-construction)** — caption-based QA generation, screening, and refinement.
 
 <a id="installation"></a>
 
@@ -156,7 +157,7 @@ Training annotations are **coming soon** on [Hugging Face](https://huggingface.c
 
 ## 🛠️ Data Construction
 
-Coming soon.
+Use our [data-construction tools](data_construction/README.md) to generate and refine QA annotations from temporally aligned audio and visual captions using open-weight models. The guide provides input examples, prompts, and launch commands.
 
 <a id="acknowledgements"></a>
 

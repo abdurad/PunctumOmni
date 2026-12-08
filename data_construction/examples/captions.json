@@ -1,0 +1,26 @@
+[
+  {
+    "id": "example_coffee",
+    "duration": 30.0,
+    "segment_num": 2,
+    "category": "Howto & Style",
+    "seg_time": [
+      [
+        "0:00:00.000",
+        "0:00:15.000"
+      ],
+      [
+        "0:00:15.000",
+        "0:00:30.000"
+      ]
+    ],
+    "audio_captions": [
+      "The speaker says to place the filter in the dripper.",
+      "The speaker says to begin timing when water touches the coffee."
+    ],
+    "video_captions": [
+      "A paper filter is placed inside a dripper above a glass cup.",
+      "Water is poured from a kettle over the coffee grounds."
+    ]
+  }
+]

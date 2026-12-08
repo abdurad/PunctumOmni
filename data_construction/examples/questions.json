@@ -1,0 +1,42 @@
+[
+  {
+    "id": "example_coffee",
+    "duration": 30.0,
+    "segment_num": 2,
+    "category": "Howto & Style",
+    "seg_time": [
+      [
+        "0:00:00.000",
+        "0:00:15.000"
+      ],
+      [
+        "0:00:15.000",
+        "0:00:30.000"
+      ]
+    ],
+    "audio_captions": [
+      "The speaker says to place the filter in the dripper.",
+      "The speaker says to begin timing when water touches the coffee."
+    ],
+    "video_captions": [
+      "A paper filter is placed inside a dripper above a glass cup.",
+      "Water is poured from a kettle over the coffee grounds."
+    ],
+    "generated_qa": [
+      {
+        "Type": "Temporal-Order",
+        "Modality": "audio",
+        "Question": "When should timing begin?",
+        "Choice": [
+          "A. When the cup is placed on the counter.",
+          "B. When water touches the coffee.",
+          "C. When the kettle is lifted.",
+          "D. When the filter is removed."
+        ],
+        "Answer": "B",
+        "Timestamp": "0:00:15.000 - 0:00:30.000",
+        "Explanation": "The spoken instruction specifies when timing should begin."
+      }
+    ]
+  }
+]
