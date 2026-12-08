@@ -27,7 +27,7 @@ This is the official repository for the paper **"PunctumOmni: An Evidence-Centri
 
 ## 📰 News
 
-- **2026.12.08:** MiniCPM-o-4.5 [SFT training code](training/sft/README-minicpm.md), configuration, and launch instructions are available.
+- **2026.12.08:** MiniCPM-o-4.5 [SFT training code](training/sft/README-minicpm.md), configuration, launch instructions, and [model weights](https://huggingface.co/abdurad/PunctumOmni/tree/main/Punctum-MiniCPM-SFT) are available.
 - **2026.12.07:** Qwen2.5-Omni [SFT](training/sft/README.md) and [GRPO training code](training/rl/README.md), configurations, and launch instructions are now available.
 - **2026.12.04:** The [arXiv paper](https://arxiv.org/abs/2612.05855) and [project page](https://abdurad.github.io/PunctumOmni/) are available, including interactive dataset examples, statistics, results, and the [leaderboard](https://abdurad.github.io/PunctumOmni/#results). Leaderboard results can be [submitted for review](https://github.com/abdurad/PunctumOmni/issues/new?template=leaderboard_submission.yml).
 - **2026.12.03:** Evaluation code for PunctumOmni-Bench and external benchmarks, together with external baseline model guides, is available in this repository.
@@ -42,7 +42,7 @@ This is the official repository for the paper **"PunctumOmni: An Evidence-Centri
 - [x] Qwen2.5-Omni SFT and RL training code.
 - [x] MiniCPM-o-4.5 SFT training code.
 - [x] Qwen2.5-based SFT and RL model weights.
-- [ ] MiniCPM-o-4.5 model weights (upload pending).
+- [x] MiniCPM-o-4.5 model weights.
 - [ ] Qwen3-Omni SFT training code and model weights.
 - [ ] Training annotations and benchmark videos.
 - [ ] Data-construction pipeline code.
@@ -106,7 +106,7 @@ The models predict supporting temporal evidence and answers to audiovisual quest
 | Punctum2.5-Omni-RL | Qwen2.5-Omni-7B | Direct RL | [Hugging Face](https://huggingface.co/abdurad/PunctumOmni/tree/main/Punctum2.5-Omni-RL) |
 | Punctum2.5-Omni-SFT+RL | Qwen2.5-Omni-7B | SFT followed by RL | [Hugging Face](https://huggingface.co/abdurad/PunctumOmni/tree/main/Punctum2.5-Omni-SFT-RL) |
 | Punctum3-Omni-SFT | Qwen3-Omni-30B-A3B-Instruct | SFT | Coming soon |
-| Punctum-MiniCPM-SFT | MiniCPM-o-4.5 | SFT | Coming soon |
+| Punctum-MiniCPM-SFT | MiniCPM-o-4.5 | SFT | [Hugging Face](https://huggingface.co/abdurad/PunctumOmni/tree/main/Punctum-MiniCPM-SFT) |
 
 The SFT+RL checkpoint is named `Punctum2.5-Omni-SFT-RL` in the Hugging Face repository and evaluation commands.
 
