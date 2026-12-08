@@ -11,9 +11,11 @@ RUN_NAME="${RUN_NAME:-Punctum2.5-Omni-SFT}"
 REPORT_TO="${REPORT_TO:-none}"
 CONFIG="${CONFIG:-training/sft/configs/qwen25_omni.yaml}"
 
+SUPPORT_DIR="${SUPPORT_DIR:-training/sft/support}"
+
 for file in mm_plugin.py template.py; do
-    if ! cmp -s "training/sft/support/$file" "$LLAMAFACTORY_DIR/src/llamafactory/data/$file"; then
-        echo "Copy training/sft/support/$file into your LLaMA-Factory checkout as described in training/sft/README.md." >&2
+    if ! cmp -s "$SUPPORT_DIR/$file" "$LLAMAFACTORY_DIR/src/llamafactory/data/$file"; then
+        echo "Copy $SUPPORT_DIR/$file into your LLaMA-Factory checkout as described in training/sft/README.md." >&2
         exit 1
     fi
 done
