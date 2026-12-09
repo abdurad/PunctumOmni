@@ -15,7 +15,20 @@ FFmpeg is required for audiovisual decoding. The configuration uses FlashAttenti
 
 ## Training data
 
-Training annotations will be available from the [PunctumOmni dataset](https://huggingface.co/datasets/abdurad/PunctumOmni). Place the annotations and full-length video/audio files as follows:
+Download `train.json` from the [PunctumOmni dataset](https://huggingface.co/datasets/abdurad/PunctumOmni):
+
+```python
+from huggingface_hub import hf_hub_download
+
+hf_hub_download(
+    repo_id="abdurad/PunctumOmni",
+    repo_type="dataset",
+    filename="train.json",
+    local_dir="data/PunctumOmni",
+)
+```
+
+RL reads `train.json` directly; ShareGPT conversion is only needed for SFT. Place the full-length video/audio files alongside the downloaded annotations:
 
 ```text
 data/PunctumOmni/

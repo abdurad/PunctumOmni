@@ -19,7 +19,7 @@ FFmpeg is required for audiovisual decoding. The supplied support files follow t
 
 ## Training data
 
-Use the same [Stage-1 ShareGPT data and media layout](README.md#training-data) as Qwen2.5-Omni. No separate conversion or dataset registration is needed.
+Follow the shared [training-data instructions](README.md#training-data) to download `train.json` from Hugging Face and convert it to `sharegpt_train_stage1.json`. MiniCPM uses the same converted file and media layout as Qwen2.5-Omni.
 
 ## Train
 

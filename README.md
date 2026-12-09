@@ -27,6 +27,7 @@ This is the official repository for the paper **"PunctumOmni: An Evidence-Centri
 
 ## 📰 News
 
+- **2026.12.09:** [PunctumOmni training annotations](https://huggingface.co/datasets/abdurad/PunctumOmni) are available, with download and preparation instructions in the [training guide](training/sft/README.md#training-data).
 - **2026.12.08:** [Data-construction tools](data_construction/README.md) for caption-based QA generation, screening, and refinement with open-weight models are available.
 - **2026.12.08:** MiniCPM-o-4.5 [SFT training code](training/sft/README-minicpm.md), configuration, launch instructions, and [model weights](https://huggingface.co/abdurad/PunctumOmni/tree/main/Punctum-MiniCPM-SFT) are available.
 - **2026.12.07:** Qwen2.5-Omni [SFT](training/sft/README.md) and [GRPO training code](training/rl/README.md), configurations, and launch instructions are now available.
@@ -39,6 +40,7 @@ This is the official repository for the paper **"PunctumOmni: An Evidence-Centri
 
 - [x] Paper, project page, and leaderboard.
 - [x] PunctumOmni-Bench annotations.
+- [x] PunctumOmni training annotations.
 - [x] Benchmark evaluation code and baseline guides.
 - [x] Qwen2.5-Omni SFT and RL training code.
 - [x] MiniCPM-o-4.5 SFT training code.
@@ -46,7 +48,8 @@ This is the official repository for the paper **"PunctumOmni: An Evidence-Centri
 - [x] MiniCPM-o-4.5 model weights.
 - [x] Dataset construction pipeline.
 - [ ] Qwen3-Omni SFT training code and model weights.
-- [ ] Training annotations and benchmark videos.
+- [ ] PunctumOmni training and benchmark videos.
+- [ ] Gemini API evaluation wrapper and launcher.
 
 <a id="overview"></a>
 
@@ -151,7 +154,7 @@ For Qwen2.5-Omni, see the [SFT guide](training/sft/README.md) for LLaMA-Factory 
 
 For MiniCPM-o-4.5, see the [MiniCPM SFT guide](training/sft/README-minicpm.md).
 
-Training annotations are **coming soon** on [Hugging Face](https://huggingface.co/datasets/abdurad/PunctumOmni).
+Training annotations are available on [Hugging Face](https://huggingface.co/datasets/abdurad/PunctumOmni). See the [training-data instructions](training/sft/README.md#training-data) to download `train.json` and prepare the ShareGPT file for SFT.
 
 <a id="data-construction"></a>
 

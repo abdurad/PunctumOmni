@@ -26,7 +26,20 @@ FFmpeg is required for audiovisual decoding.
 
 ## Training data
 
-Training annotations will be available from the [PunctumOmni dataset](https://huggingface.co/datasets/abdurad/PunctumOmni). Place the annotations and full-length videos and audio tracks as follows:
+Download `train.json` from the [PunctumOmni dataset](https://huggingface.co/datasets/abdurad/PunctumOmni):
+
+```python
+from huggingface_hub import hf_hub_download
+
+hf_hub_download(
+    repo_id="abdurad/PunctumOmni",
+    repo_type="dataset",
+    filename="train.json",
+    local_dir="data/PunctumOmni",
+)
+```
+
+Place the full-length videos and audio tracks alongside the downloaded annotations:
 
 ```text
 data/PunctumOmni/
