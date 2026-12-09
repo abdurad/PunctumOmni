@@ -27,7 +27,7 @@ This is the official repository for the paper **"PunctumOmni: An Evidence-Centri
 
 ## 📰 News
 
-- **2026.12.09:** [PunctumOmni training annotations](https://huggingface.co/datasets/abdurad/PunctumOmni), [training-data preparation instructions](training/sft/README.md#training-data), and [Gemini API evaluation code](docs/models/gemini.md) are available.
+- **2026.12.09:** [PunctumOmni training annotations](https://huggingface.co/datasets/abdurad/PunctumOmni), [Gemini API evaluation code](docs/models/gemini.md), and Qwen3-Omni [SFT training code](training/sft/README-qwen3.md) and [model weights](https://huggingface.co/abdurad/PunctumOmni/tree/main/Punctum3-Omni-SFT) are available.
 - **2026.12.08:** The [dataset construction pipeline](data_construction/README.md), MiniCPM-o-4.5 [SFT training code](training/sft/README-minicpm.md), and [model weights](https://huggingface.co/abdurad/PunctumOmni/tree/main/Punctum-MiniCPM-SFT) are available.
 - **2026.12.07:** Qwen2.5-Omni [SFT](training/sft/README.md) and [GRPO training code](training/rl/README.md), configurations, and launch instructions are now available.
 - **2026.12.04:** The [arXiv paper](https://arxiv.org/abs/2612.05855) and [project page](https://abdurad.github.io/PunctumOmni/) are available, including interactive dataset examples, statistics, results, and the [leaderboard](https://abdurad.github.io/PunctumOmni/#results). Leaderboard results can be [submitted for review](https://github.com/abdurad/PunctumOmni/issues/new?template=leaderboard_submission.yml).
@@ -44,10 +44,11 @@ This is the official repository for the paper **"PunctumOmni: An Evidence-Centri
 - [x] Gemini API evaluation wrapper and launcher.
 - [x] Qwen2.5-Omni SFT and RL training code.
 - [x] MiniCPM-o-4.5 SFT training code.
+- [x] Qwen3-Omni SFT training code.
 - [x] Qwen2.5-based SFT and RL model weights.
 - [x] MiniCPM-o-4.5 model weights.
+- [x] Qwen3-Omni model weights.
 - [x] Dataset construction pipeline.
-- [ ] Qwen3-Omni SFT training code and model weights.
 - [ ] PunctumOmni training and benchmark videos.
 
 <a id="overview"></a>
@@ -108,7 +109,7 @@ The models predict supporting temporal evidence and answers to audiovisual quest
 | Punctum2.5-Omni-SFT | Qwen2.5-Omni-7B | SFT | [Hugging Face](https://huggingface.co/abdurad/PunctumOmni/tree/main/Punctum2.5-Omni-SFT) |
 | Punctum2.5-Omni-RL | Qwen2.5-Omni-7B | Direct RL | [Hugging Face](https://huggingface.co/abdurad/PunctumOmni/tree/main/Punctum2.5-Omni-RL) |
 | Punctum2.5-Omni-SFT+RL | Qwen2.5-Omni-7B | SFT followed by RL | [Hugging Face](https://huggingface.co/abdurad/PunctumOmni/tree/main/Punctum2.5-Omni-SFT-RL) |
-| Punctum3-Omni-SFT | Qwen3-Omni-30B-A3B-Instruct | SFT | Coming soon |
+| Punctum3-Omni-SFT | Qwen3-Omni-30B-A3B-Instruct | SFT | [Hugging Face](https://huggingface.co/abdurad/PunctumOmni/tree/main/Punctum3-Omni-SFT) |
 | Punctum-MiniCPM-SFT | MiniCPM-o-4.5 | SFT | [Hugging Face](https://huggingface.co/abdurad/PunctumOmni/tree/main/Punctum-MiniCPM-SFT) |
 
 The SFT+RL checkpoint is named `Punctum2.5-Omni-SFT-RL` in the Hugging Face repository and evaluation commands.
@@ -151,7 +152,7 @@ For external benchmarks and baseline models, see the [evaluation guide](evaluati
 
 For Qwen2.5-Omni, see the [SFT guide](training/sft/README.md) for LLaMA-Factory setup and the [RL guide](training/rl/README.md) for direct RL or RL following SFT.
 
-For MiniCPM-o-4.5, see the [MiniCPM SFT guide](training/sft/README-minicpm.md).
+For MiniCPM-o-4.5 and Qwen3-Omni, see the [MiniCPM SFT guide](training/sft/README-minicpm.md) and [Qwen3 SFT guide](training/sft/README-qwen3.md).
 
 Training annotations are available on [Hugging Face](https://huggingface.co/datasets/abdurad/PunctumOmni). See the [training-data instructions](training/sft/README.md#training-data) to download `train.json` and prepare the ShareGPT file for SFT.
 

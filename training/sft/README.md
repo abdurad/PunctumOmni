@@ -1,6 +1,6 @@
 # Supervised fine-tuning
 
-SFT of Qwen2.5-Omni-7B on PunctumOmni using LLaMA-Factory. For MiniCPM-o-4.5, see the [MiniCPM guide](README-minicpm.md).
+SFT of Qwen2.5-Omni-7B on PunctumOmni using LLaMA-Factory. For MiniCPM-o-4.5 and Qwen3-Omni, see the [MiniCPM guide](README-minicpm.md) and [Qwen3 guide](README-qwen3.md).
 
 ## Installation
 
