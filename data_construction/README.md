@@ -93,7 +93,7 @@ bash scripts/data_construction/refine.sh
 
 Set `MODEL`, `TENSOR_PARALLEL`, and `PIPELINE_PARALLEL` as needed. The Python commands also accept `--batch-size`, `--limit`, `--max-model-len`, `--max-tokens`, `--temperature`, and `--top-p`. Defaults follow the original scripts: temperature 0.6, top-p 0.9, and up to 4,096 generated tokens. Model outputs depend on the selected checkpoint, captions, and generation settings.
 
-DeepSeek-R1's response budget includes both reasoning and the final JSON. For reasoning-heavy refinement, particularly `improve_distractors`, use `--max-tokens 8192` or set `MAX_TOKENS=8192` in the launcher. Our distractor-refinement smoke test completed with 8,192 available tokens after its response was truncated at 4,096. The default remains 4,096.
+DeepSeek-R1's response budget includes both reasoning and the final JSON. For reasoning-heavy refinement, particularly `improve_distractors`, use `--max-tokens 8192` or set `MAX_TOKENS=8192` in the launcher. Our distractor-refinement test completed with 8,192 available tokens after its response was truncated at 4,096. The default remains 4,096.
 
 ```bash
 STAGE=improve_distractors \
