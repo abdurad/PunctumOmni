@@ -1,0 +1,6 @@
+requests
+numpy
+decord
+opencv-python
+av
+soundfile

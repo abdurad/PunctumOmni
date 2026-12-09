@@ -27,9 +27,8 @@ This is the official repository for the paper **"PunctumOmni: An Evidence-Centri
 
 ## 📰 News
 
-- **2026.12.09:** [PunctumOmni training annotations](https://huggingface.co/datasets/abdurad/PunctumOmni) are available, with download and preparation instructions in the [training guide](training/sft/README.md#training-data).
-- **2026.12.08:** [Data-construction tools](data_construction/README.md) for caption-based QA generation, screening, and refinement with open-weight models are available.
-- **2026.12.08:** MiniCPM-o-4.5 [SFT training code](training/sft/README-minicpm.md), configuration, launch instructions, and [model weights](https://huggingface.co/abdurad/PunctumOmni/tree/main/Punctum-MiniCPM-SFT) are available.
+- **2026.12.09:** [PunctumOmni training annotations](https://huggingface.co/datasets/abdurad/PunctumOmni), [training-data preparation instructions](training/sft/README.md#training-data), and [Gemini API evaluation code](docs/models/gemini.md) are available.
+- **2026.12.08:** The [dataset construction pipeline](data_construction/README.md), MiniCPM-o-4.5 [SFT training code](training/sft/README-minicpm.md), and [model weights](https://huggingface.co/abdurad/PunctumOmni/tree/main/Punctum-MiniCPM-SFT) are available.
 - **2026.12.07:** Qwen2.5-Omni [SFT](training/sft/README.md) and [GRPO training code](training/rl/README.md), configurations, and launch instructions are now available.
 - **2026.12.04:** The [arXiv paper](https://arxiv.org/abs/2612.05855) and [project page](https://abdurad.github.io/PunctumOmni/) are available, including interactive dataset examples, statistics, results, and the [leaderboard](https://abdurad.github.io/PunctumOmni/#results). Leaderboard results can be [submitted for review](https://github.com/abdurad/PunctumOmni/issues/new?template=leaderboard_submission.yml).
 - **2026.12.03:** Evaluation code for PunctumOmni-Bench and external benchmarks, together with external baseline model guides, is available in this repository.
@@ -42,6 +41,7 @@ This is the official repository for the paper **"PunctumOmni: An Evidence-Centri
 - [x] PunctumOmni-Bench annotations.
 - [x] PunctumOmni training annotations.
 - [x] Benchmark evaluation code and baseline guides.
+- [x] Gemini API evaluation wrapper and launcher.
 - [x] Qwen2.5-Omni SFT and RL training code.
 - [x] MiniCPM-o-4.5 SFT training code.
 - [x] Qwen2.5-based SFT and RL model weights.
@@ -49,7 +49,6 @@ This is the official repository for the paper **"PunctumOmni: An Evidence-Centri
 - [x] Dataset construction pipeline.
 - [ ] Qwen3-Omni SFT training code and model weights.
 - [ ] PunctumOmni training and benchmark videos.
-- [ ] Gemini API evaluation wrapper and launcher.
 
 <a id="overview"></a>
 

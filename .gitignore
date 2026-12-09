@@ -23,8 +23,6 @@ __pycache__/
 /evaluation/requirements/unimoe.txt
 /evaluation/models/patches/unimoe.patch
 
-/evaluation/models/gemini.py
-/scripts/evaluation/run_gemini.sh
 
 /docs/release_resources.json
 /docs/release_status.md
