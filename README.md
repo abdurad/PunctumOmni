@@ -27,7 +27,7 @@ This is the official repository for the paper **"PunctumOmni: An Evidence-Centri
 
 ## 📰 News
 
-- **2026.12.21:** Training and benchmark videos are available on our [Hugging Face dataset](https://huggingface.co/datasets/abdurad/PunctumOmni) with automatically approved gated access.
+- **2026.12.21:** Training and benchmark videos are available on our [Hugging Face dataset](https://huggingface.co/datasets/abdurad/PunctumOmni).
 
 - **2026.12.09:** [PunctumOmni training annotations](https://huggingface.co/datasets/abdurad/PunctumOmni), [Gemini API evaluation code](docs/models/gemini.md), and Qwen3-Omni [SFT training code](training/sft/README-qwen3.md) and [model weights](https://huggingface.co/abdurad/PunctumOmni/tree/main/Punctum3-Omni-SFT) are available.
 - **2026.12.08:** The [dataset construction pipeline](data_construction/README.md), MiniCPM-o-4.5 [SFT training code](training/sft/README-minicpm.md), and [model weights](https://huggingface.co/abdurad/PunctumOmni/tree/main/Punctum-MiniCPM-SFT) are available.
