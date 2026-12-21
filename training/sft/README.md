@@ -26,7 +26,11 @@ FFmpeg is required for audiovisual decoding.
 
 ## Training data
 
-Download `train.json` from the [PunctumOmni dataset](https://huggingface.co/datasets/abdurad/PunctumOmni):
+Request access on the [PunctumOmni dataset page](https://huggingface.co/datasets/abdurad/PunctumOmni); approval is automatic. Authenticate, then download `train.json`:
+
+```bash
+hf auth login
+```
 
 ```python
 from huggingface_hub import hf_hub_download
@@ -36,10 +40,38 @@ hf_hub_download(
     repo_type="dataset",
     filename="train.json",
     local_dir="data/PunctumOmni",
+    token=True,
 )
 ```
 
-Place the full-length videos and audio tracks alongside the downloaded annotations:
+Training videos are available as `train_videos.zip` (20,767 videos, 311.88 GB). Download and extract them:
+
+```python
+from zipfile import ZipFile
+
+archive = hf_hub_download(
+    repo_id="abdurad/PunctumOmni",
+    repo_type="dataset",
+    filename="train_videos.zip",
+    local_dir="data/PunctumOmni",
+    token=True,
+)
+with ZipFile(archive) as videos:
+    videos.extractall("data/PunctumOmni")
+```
+
+The MP4 files include audio. Extract the mono 16 kHz WAV tracks required for training, skipping existing files:
+
+```bash
+for video in data/PunctumOmni/videos/*.mp4; do
+  audio="${video%.mp4}.wav"
+  if [ ! -f "$audio" ]; then
+    ffmpeg -nostdin -v error -i "$video" -vn -ac 1 -ar 16000 "$audio"
+  fi
+done
+```
+
+The resulting layout is:
 
 ```text
 data/PunctumOmni/

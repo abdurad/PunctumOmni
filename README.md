@@ -27,6 +27,8 @@ This is the official repository for the paper **"PunctumOmni: An Evidence-Centri
 
 ## 📰 News
 
+- **2026.12.21:** Training and benchmark videos are available on our [Hugging Face dataset](https://huggingface.co/datasets/abdurad/PunctumOmni) with automatically approved gated access.
+
 - **2026.12.09:** [PunctumOmni training annotations](https://huggingface.co/datasets/abdurad/PunctumOmni), [Gemini API evaluation code](docs/models/gemini.md), and Qwen3-Omni [SFT training code](training/sft/README-qwen3.md) and [model weights](https://huggingface.co/abdurad/PunctumOmni/tree/main/Punctum3-Omni-SFT) are available.
 - **2026.12.08:** The [dataset construction pipeline](data_construction/README.md), MiniCPM-o-4.5 [SFT training code](training/sft/README-minicpm.md), and [model weights](https://huggingface.co/abdurad/PunctumOmni/tree/main/Punctum-MiniCPM-SFT) are available.
 - **2026.12.07:** Qwen2.5-Omni [SFT](training/sft/README.md) and [GRPO training code](training/rl/README.md), configurations, and launch instructions are now available.
@@ -49,7 +51,7 @@ This is the official repository for the paper **"PunctumOmni: An Evidence-Centri
 - [x] MiniCPM-o-4.5 model weights.
 - [x] Qwen3-Omni model weights.
 - [x] Dataset construction pipeline.
-- [ ] PunctumOmni training and benchmark videos.
+- [x] PunctumOmni training and benchmark videos.
 
 <a id="overview"></a>
 
@@ -128,7 +130,7 @@ Select `--family qwen25`, `--family qwen3`, or `--family minicpm` for the corres
 
 ## 📊 Evaluation on PunctumOmni-Bench
 
-Benchmark annotations are included in [`data/PunctumOmni-Bench/test.json`](data/PunctumOmni-Bench/test.json) and available on [Hugging Face](https://huggingface.co/datasets/abdurad/PunctumOmni). Benchmark video download is coming soon; source videos can currently be obtained from [ChronusAV](https://huggingface.co/datasets/mxxxxxxxxxxxxxxxxx/ChronusAV/tree/main/raw_videos).
+Benchmark annotations are included in [`data/PunctumOmni-Bench/test.json`](data/PunctumOmni-Bench/test.json) and available on [Hugging Face](https://huggingface.co/datasets/abdurad/PunctumOmni). Benchmark videos are available from the same dataset as `test_videos.zip`. Request access on Hugging Face before downloading; approval is automatic.
 
 Follow the [benchmark setup guide](docs/benchmarks/punctumomni.md) and place the videos under `data/PunctumOmni-Bench/videos/`. Run evaluation from the repository root:
 
@@ -154,7 +156,7 @@ For Qwen2.5-Omni, see the [SFT guide](training/sft/README.md) for LLaMA-Factory 
 
 For MiniCPM-o-4.5 and Qwen3-Omni, see the [MiniCPM SFT guide](training/sft/README-minicpm.md) and [Qwen3 SFT guide](training/sft/README-qwen3.md).
 
-Training annotations are available on [Hugging Face](https://huggingface.co/datasets/abdurad/PunctumOmni). See the [training-data instructions](training/sft/README.md#training-data) to download `train.json` and prepare the ShareGPT file for SFT.
+Training annotations are available on [Hugging Face](https://huggingface.co/datasets/abdurad/PunctumOmni), with training videos available as `train_videos.zip`. See the [training-data instructions](training/sft/README.md#training-data) for access, downloads, and ShareGPT conversion.
 
 <a id="data-construction"></a>
 
@@ -173,6 +175,8 @@ We thank the authors of [OmniVideo-100K](https://github.com/MiG-NJU/OmniVideo-10
 ## 📄 License
 
 The code is licensed under the [PunctumOmni Research License](LICENSE) for noncommercial academic research and education. Commercial or production use requires separate written permission. Upstream components and datasets retain their respective licenses; see the [benchmark guides](docs/benchmarks/) and [third-party license notices](docs/licenses/README.md).
+
+We respect the rights of content creators and copyright holders. If you believe any video included in PunctumOmni infringes your rights or should be excluded, please [contact us](https://github.com/abdurad/PunctumOmni/issues/new). We will review your request and remove the corresponding content from this website and future dataset releases as appropriate.
 
 <a id="citation"></a>
 

@@ -4,7 +4,28 @@ The 784 human-reviewed benchmark questions are included in `data/PunctumOmni-Ben
 
 ## Videos
 
-Our benchmark video release is coming soon. For now, download the source videos from [ChronusAV](https://huggingface.co/datasets/mxxxxxxxxxxxxxxxxx/ChronusAV/tree/main/raw_videos), following its access conditions. Place the MP4 files directly in `videos/`, using the annotation’s `Video_id` as the filename:
+Benchmark videos are available as `test_videos.zip` (675 videos, 10.55 GB). Request access on the [dataset page](https://huggingface.co/datasets/abdurad/PunctumOmni); approval is automatic. Authenticate and download from the repository root:
+
+```bash
+hf auth login
+```
+
+```python
+from huggingface_hub import hf_hub_download
+from zipfile import ZipFile
+
+archive = hf_hub_download(
+    repo_id="abdurad/PunctumOmni",
+    repo_type="dataset",
+    filename="test_videos.zip",
+    local_dir="data/PunctumOmni-Bench",
+    token=True,
+)
+with ZipFile(archive) as videos:
+    videos.extractall("data/PunctumOmni-Bench")
+```
+
+The archive contains full-length MP4 videos with audio. After extraction:
 
 ```text
 data/PunctumOmni-Bench/
